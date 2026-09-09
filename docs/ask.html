@@ -45,6 +45,7 @@ h1{font:650 34px/1.1 Fraunces,Georgia,serif;margin:0 0 6px;text-wrap:balance}
 .msg.me{align-self:flex-end;background:var(--me);border:1px solid var(--line);border-bottom-right-radius:4px}
 .msg.ai{align-self:flex-start;background:var(--agent);border:1px solid var(--line);border-bottom-left-radius:4px}
 .msg.ai::before{content:"DANIEL'S AI";display:block;font:500 10px "IBM Plex Mono",monospace;letter-spacing:1.4px;color:var(--accent);margin-bottom:6px}
+.msg.how::before{content:"HOW IT WORKS"}
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}
 .chips button{font:500 12.5px "Public Sans",sans-serif;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer}
 .chips button:hover,.chips button:focus-visible{border-color:var(--accent);outline:none}
@@ -80,7 +81,7 @@ button.send:disabled{opacity:.55;cursor:default}
       <a href="https://x.com/TheDanielSilion">X</a>
       <a href="mailto:theDanielSilion@gmail.com">Email</a>
     </div>
-    <p class="grounded">Answers come only from Daniel's published fact file — the same data as his <a href="https://github.com/siliond/DanielSilion">resume repo</a>, <a href="https://siliond.github.io/DanielSilion/llms.txt">llms.txt</a>, <a href="https://siliond.github.io/DanielSilion/prompt.md">prompt.md</a>, and MCP server. An AI reading it will say "not on file" rather than invent.</p>
+    <p class="grounded">Grounded on my published <a href="https://siliond.github.io/DanielSilion/llms.txt">fact file</a> — an AI reading it says "not on file" rather than invent. Full resume: <a href="https://github.com/siliond/DanielSilion">github.com/siliond/DanielSilion</a>.</p>
     <div class="qr"><img src="qr-ask.svg" alt="QR code linking to this page" loading="lazy"><div>scan · ask about daniel</div></div>
   </aside>
 
@@ -90,7 +91,7 @@ button.send:disabled{opacity:.55;cursor:default}
       <span class="status" id="status">connecting…</span>
     </div>
     <div id="log" aria-live="polite">
-      <div class="msg ai">Hi — I answer questions about Daniel Silion for recruiters, hiring managers, and their AI agents. Ask about the AI transformation he led, his healthcare/regulated background, how he runs teams, or whether he fits a specific role — paste the job description if you have one.</div>
+      <div class="msg ai" id="intro">Hi — I answer questions about Daniel Silion for recruiters, hiring managers, and their AI agents. Ask about the AI transformation he led, his healthcare/regulated background, how he runs teams, or whether he fits a specific role — paste the job description if you have one.</div>
     </div>
     <div id="fallback"></div>
     <div class="chips" id="chips">
@@ -186,19 +187,21 @@ async function askLive(text){
   busy = false; send.disabled = false; q.focus();
 }
 
+function flash(msg){
+  const prev = 'no login · no install';
+  statusEl.textContent = msg;
+  setTimeout(() => { statusEl.textContent = prev; }, 2500);
+}
 function askByo(provider, text){
   const question = (text || q.value || DEFAULT_Q).trim();
   if (provider === 'copy') {
     const offline = SYSTEM.replace('embedded on his public profile page', 'given to you by a visitor') +
       '\n\nAnswer my questions about Daniel from these facts.';
-    navigator.clipboard.writeText(offline).then(() => {
-      add('ai', 'Prompt copied — paste it into any AI (works offline too, all facts included). Then ask your questions there.');
-    }).catch(() => add('ai', 'Could not copy automatically — grab the prompt at siliond.github.io/DanielSilion/prompt.md'));
+    navigator.clipboard.writeText(offline)
+      .then(() => flash('prompt copied ✓ paste into any AI'))
+      .catch(() => flash('copy failed — see prompt.md'));
     return;
   }
-  add('me', question);
-  add('ai', 'Opening ' + provider + ' with your question and a pointer to my fact file — your AI does the reading, nothing to install.');
-  q.value = '';
   window.open(PROVIDERS[provider](question), '_blank', 'noopener');
 }
 
@@ -220,12 +223,12 @@ providers.addEventListener('click', e => {
   } catch (e) { sampleFn = null; }
   if (sampleFn) { statusEl.textContent = 'grounded · live'; return; }
   mode = 'byo';
-  statusEl.textContent = 'bring your own AI';
+  statusEl.textContent = 'no login · no install';
   providers.style.display = 'flex';
   send.textContent = 'Ask in ChatGPT';
-  const n = document.createElement('div');
-  n.className = 'notice';
-  n.innerHTML = '<b>Use the AI you already have.</b> Type a question (or pick one below), then open it in ChatGPT, Claude, or Perplexity — your assistant fetches <a href="https://siliond.github.io/DanielSilion/llms.txt">Daniel\'s fact file</a> and answers from it. Prefer paste? <a href="https://siliond.github.io/DanielSilion/prompt.md">prompt.md</a> has copy-ready versions.';
-  fallback.appendChild(n);
+  document.querySelector('.chat-head .t').textContent = 'Ask your AI about Daniel';
+  const intro = document.getElementById('intro');
+  intro.classList.add('how');
+  intro.textContent = 'Pick a question — or type your own — then open it in the AI you already use. It reads my public fact file and answers there, honestly, gaps included.';
 })();
 </script>
