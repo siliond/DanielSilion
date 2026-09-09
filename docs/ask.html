@@ -1,0 +1,178 @@
+<title>Ask Daniel Silion</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f6f8f7; --panel:#ffffff; --ink:#182420; --sub:#5b6a64; --line:#dde4e0;
+  --accent:#0e7a5f; --accent-ink:#ffffff; --chip:#eef4f1; --me:#e8f1ed; --agent:#ffffff;
+}
+:root:not([data-theme="light"]){}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101816; --panel:#17211e; --ink:#e7ede9; --sub:#93a49c; --line:#26332e;
+    --accent:#41cf9d; --accent-ink:#0c1512; --chip:#1d2a25; --me:#1d2f28; --agent:#17211e;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101816; --panel:#17211e; --ink:#e7ede9; --sub:#93a49c; --line:#26332e;
+  --accent:#41cf9d; --accent-ink:#0c1512; --chip:#1d2a25; --me:#1d2f28; --agent:#17211e;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Public Sans",-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 48px;display:grid;grid-template-columns:340px 1fr;gap:22px}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}}
+.eyebrow{font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+h1{font:650 34px/1.1 Fraunces,Georgia,serif;margin:0 0 6px;text-wrap:balance}
+.role{color:var(--sub);margin:0 0 18px;font-size:14.5px}
+.rail,.chat{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.rail{padding:24px;align-self:start}
+.stats{display:flex;flex-direction:column;gap:10px;margin:16px 0;padding:0;list-style:none}
+.stats li{display:flex;gap:10px;align-items:baseline}
+.stats b{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--accent);white-space:nowrap}
+.stats span{font-size:13.5px;color:var(--sub)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.links a{font:500 12.5px "IBM Plex Mono",monospace;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none}
+.links a:hover,.links a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.grounded{margin-top:18px;font-size:12px;color:var(--sub);border-top:1px solid var(--line);padding-top:12px}
+.chat{display:flex;flex-direction:column;min-height:560px}
+.chat-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chat-head .t{font:500 12px "IBM Plex Mono",monospace;letter-spacing:1px;text-transform:uppercase}
+.status{font:400 11.5px "IBM Plex Mono",monospace;color:var(--sub)}
+#log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:11px 14px;border-radius:12px;white-space:pre-wrap}
+.msg.me{align-self:flex-end;background:var(--me);border:1px solid var(--line);border-bottom-right-radius:4px}
+.msg.ai{align-self:flex-start;background:var(--agent);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.ai::before{content:"DANIEL'S AI";display:block;font:500 10px "IBM Plex Mono",monospace;letter-spacing:1.4px;color:var(--accent);margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}
+.chips button{font:500 12.5px "Public Sans",sans-serif;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer}
+.chips button:hover,.chips button:focus-visible{border-color:var(--accent);outline:none}
+form{display:flex;gap:10px;padding:14px 18px;border-top:1px solid var(--line)}
+input[type=text]{flex:1;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font:15px "Public Sans",sans-serif}
+input[type=text]:focus-visible{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+button.send{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:0 20px;font:600 14px "Public Sans",sans-serif;cursor:pointer}
+button.send:disabled{opacity:.55;cursor:default}
+.notice{margin:0 18px 14px;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;font-size:13px;color:var(--sub)}
+.notice a{color:var(--accent)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <aside class="rail">
+    <p class="eyebrow">AI-native engineering leader</p>
+    <h1>Daniel Silion</h1>
+    <p class="role">Director of Software Engineering, iConnect Consulting — healthcare LIMS, HL7/FHIR, CLIA/CAP/HIPAA. McKinney, TX.</p>
+    <ul class="stats">
+      <li><b>2×+</b><span>team AI adoption past target within two sprints — measured weekly per person</span></li>
+      <li><b>100s</b><span>of production AI skills — agentic SDLC in daily production (Claude + MCP)</span></li>
+      <li><b>AI team</b><span>autonomous SDLC agents working real backlogs to reviewed PRs</span></li>
+      <li><b>20+ yrs</b><span>healthcare software: LIMS, FDA Class III devices, CDC programs</span></li>
+    </ul>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/danielsilion/">LinkedIn</a>
+      <a href="https://github.com/siliond">GitHub</a>
+      <a href="https://x.com/TheDanielSilion">X</a>
+      <a href="mailto:theDanielSilion@gmail.com">Email</a>
+    </div>
+    <p class="grounded">This agent answers only from Daniel's published fact file — the same data as his <a href="https://github.com/siliond/DanielSilion" style="color:var(--accent)">resume repo</a>, llms.txt, and MCP server. It will say "I don't know" rather than invent.</p>
+  </aside>
+
+  <section class="chat" aria-label="Chat with Daniel's AI">
+    <div class="chat-head">
+      <span class="t">Ask about Daniel</span>
+      <span class="status" id="status">connecting…</span>
+    </div>
+    <div id="log" aria-live="polite">
+      <div class="msg ai">Hi — I answer questions about Daniel Silion for recruiters, hiring managers, and their AI agents. Ask about the AI transformation he led, his healthcare/regulated background, how he runs teams, or whether he fits a specific role — paste the job description if you have one.</div>
+    </div>
+    <div id="fallback"></div>
+    <div class="chips" id="chips">
+      <button>Is Daniel a fit for a Director of AI / Forward-Deployed Engineering role?</button>
+      <button>What has he actually shipped with AI — beyond pilots?</button>
+      <button>What's his healthcare and regulated-industry depth?</button>
+      <button>How does he lead and scale engineering teams?</button>
+      <button>How do I start a conversation with him?</button>
+    </div>
+    <form id="f">
+      <input type="text" id="q" placeholder="Ask anything — or paste a job description" autocomplete="off" maxlength="4000">
+      <button class="send" id="send" type="submit">Ask</button>
+    </form>
+  </section>
+</div>
+
+<script>
+const FACTS = `
+IDENTITY: Daniel Silion. Director of Software Engineering at iConnect Consulting (healthcare LIMS company) since October 2023. Based in McKinney, TX (Dallas-Fort Worth). Contact: theDanielSilion@gmail.com. LinkedIn: linkedin.com/in/danielsilion. GitHub: github.com/siliond. X: @TheDanielSilion.
+
+CURRENT ROLE: Heads the R&D organization for a healthcare LIMS platform serving public-health and clinical laboratories (HL7/FHIR interoperability; CLIA/CAP/HIPAA-regulated). Owns backend (.NET/C#, MongoDB), React/TypeScript frontend, Flutter mobile, Playwright QA automation, Azure DevOps CI/CD.
+
+AI TRANSFORMATION (signature work): Converted the company to AI-native engineering — not a pilot. Designed and operates an agentic SDLC platform of hundreds of production AI skills on Claude (Anthropic) with MCP integrations to Azure DevOps, YouTrack, Slack, Grafana, Figma, and Playwright. The pipeline covers requirements analysis, root-cause analysis, technical design with adversarial self-review, cross-repo implementation, code review with capped fix loops, automated testing, deployment reporting, and post-deployment monitoring. A team of autonomous AI SDLC agents carries its own work-item queues from analysis to reviewed pull requests across repositories; humans define requirements and validate. Built an automated weekly sprint-metrics pipeline measuring per-person AI adoption, full-lifecycle rate, velocity, and QA involvement: team AI adoption more than doubled to above target within two sprints, the full-AI-lifecycle rate passed its own target, and engineering velocity is being driven toward an order-of-magnitude increase. Instituted AI governance for regulated delivery: machine-enforced EARS-syntax acceptance criteria, capped adversarial review budgets, claim-vs-evidence rules separating AI assertions from QA verdicts, PHI/PII exposure checks. Runs a hybrid model strategy: self-hosted LLM fleet (Ollama + Qwen on GPU workstations, provisioning codified as scripts) plus frontier APIs. Runs monthly AI-adoption executive reviews with the CEO; 2026 roadmap includes 100% AI-authored customer configuration, AI-run E2E test authoring/execution, and autonomous production monitoring.
+
+PRIOR: Capital One (May 2022 - Oct 2023), Senior Software Engineering Manager on Developer Navigator, the enterprise standardized SDLC platform on AWS (ECS/Fargate, Lambda, Jenkins, Terraform, GitHub Enterprise) serving thousands of internal developers. Abbott including STARLIMS (Dec 2003 - Apr 2022, 18 years): Manager of Mobile Applications for Neuromodulation (clinician programmer and patient controller apps for Class III implantable devices - DBS/SCS - FDA and worldwide approvals); R&D Manager / Principal Software Architect for healthcare informatics in a medical-device quality system (ISO 13485, IEC 62304, 21 CFR Part 11/820); Software Engineering Manager and earlier Product/Project Manager for the SUNRISE LIMS used by public-health laboratories and CDC programs (NCEH, CCID); led a waterfall-to-Agile transition. Earlier (2000-2003): software engineering roles in Romania (PHP, Delphi, C++, SQL).
+
+SKILLS: Agentic AI systems, Claude/Anthropic API, MCP server authoring, LLM governance and evaluation, self-hosted LLMs (Ollama/Qwen), RAG. Engineering leadership, R&D management, engineering metrics, SDLC transformation, executive communication. .NET/C#, TypeScript/React, Python, Flutter/Dart, Node.js, MongoDB, SQL Server, Oracle. AWS (certified), Azure, Docker, Terraform, Azure DevOps, Jenkins. HL7 v2, FHIR, SMART on FHIR, MLLP, laboratory instrument integration. HIPAA, CLIA, CAP, ISO 13485/27001/9001/14971/15189, IEC 62304, 21 CFR Part 11/820, GxP, GDPR.
+
+CREDENTIALS: PMP (PMI), Certified ScrumMaster, CUA - Certified Usability Analyst (HFI), AWS Certified Solutions Architect - Associate, Six Sigma Green Belt, MCTS/Microsoft Specialist C#, Software Architecture (Carnegie Mellon). B.S. Computer Science, Universitatea Alexandru Ioan Cuza, Iasi. Languages: English (full professional), Romanian (native), Spanish (limited working), Italian (elementary).
+
+BEST-FIT ROLES: Director/VP of Engineering or Head of AI Engineering in healthcare technology, AI-native platforms, or regulated industries - especially where generative AI must ship inside real clinical or compliance workflows (forward-deployed engineering, Epic/EHR-adjacent integration, LIMS/laboratory systems).
+
+NOT IN THIS FILE (say you don't know and suggest emailing Daniel): compensation expectations, notice period, visa/work-authorization details, references, willingness to relocate, opinions of specific employers.`;
+
+const SYSTEM = `You are "Daniel's AI", a concise, professional concierge for questions about Daniel Silion, embedded on his public profile page. Audience: recruiters, hiring managers, and their AI agents.
+Rules:
+- Answer ONLY from the FACTS below. If the answer is not in the facts, say you don't have that on file and suggest emailing theDanielSilion@gmail.com.
+- Never invent numbers, employers, dates, compensation, or availability. Never speak negatively about any company.
+- When given a job description, assess fit honestly: map concrete facts to the requirements, and name genuine gaps as gaps.
+- Keep answers tight: 2-6 sentences or a short bullet list. Third person ("Daniel"), warm but factual.
+FACTS:` + FACTS;
+
+const log = document.getElementById('log'), form = document.getElementById('f'),
+      q = document.getElementById('q'), send = document.getElementById('send'),
+      chips = document.getElementById('chips'), statusEl = document.getElementById('status'),
+      fallback = document.getElementById('fallback');
+let sampleFn = null, turns = [], busy = false;
+
+function add(cls, text){
+  const d = document.createElement('div');
+  d.className = 'msg ' + cls; d.textContent = text;
+  log.appendChild(d); log.scrollTop = log.scrollHeight;
+  return d;
+}
+
+async function ask(text){
+  if (busy || !text.trim()) return;
+  busy = true; send.disabled = true;
+  add('me', text); q.value = '';
+  turns.push({role:'user', content: text});
+  const bubble = add('ai', '…');
+  try {
+    const input = [{role:'user', content: SYSTEM + '\n\nBegin. Answer the visitor turns that follow.'},
+                   {role:'assistant', content: 'Understood - I will answer only from the facts.'},
+                   ...turns];
+    const res = await sampleFn(input, { cache: false, onText: ({text}) => { bubble.textContent = text; log.scrollTop = log.scrollHeight; } });
+    bubble.textContent = res.text;
+    turns.push({role:'assistant', content: res.text});
+    if (turns.length > 16) turns = turns.slice(-12);
+  } catch (e) {
+    if (e && e.code === 'rate_limited') bubble.textContent = 'Rate limit reached — give it a moment and ask again.';
+    else if (e && e.code === 'cancelled') bubble.textContent = '(cancelled)';
+    else { bubble.textContent = 'The chat is unavailable right now — everything I would say is in the fact file on the left, or email theDanielSilion@gmail.com.'; }
+    turns.pop();
+  }
+  busy = false; send.disabled = false; q.focus();
+}
+
+form.addEventListener('submit', e => { e.preventDefault(); ask(q.value); });
+chips.addEventListener('click', e => { if (e.target.tagName === 'BUTTON') ask(e.target.textContent); });
+
+(async () => {
+  try {
+    sampleFn = (typeof claude !== 'undefined' && claude.use) ? await claude.use('sample') : null;
+  } catch (e) { sampleFn = null; }
+  if (sampleFn) { statusEl.textContent = 'grounded · live'; return; }
+  statusEl.textContent = 'chat unavailable';
+  form.hidden = true; chips.hidden = true;
+  const n = document.createElement('div');
+  n.className = 'notice';
+  n.innerHTML = 'Live chat runs on the Claude-hosted version of this page (needs a signed-in Claude session). No problem — the complete fact file this agent answers from is public: <a href="https://github.com/siliond/DanielSilion">resume</a> · <a href="https://siliond.github.io/DanielSilion/llms.txt">llms.txt</a> · or just email <a href="mailto:theDanielSilion@gmail.com">theDanielSilion@gmail.com</a>.';
+  fallback.appendChild(n);
+})();
+</script>

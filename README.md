@@ -63,4 +63,4 @@ Software engineering roles at Elsaco, InfoTip, Electrocontact, Transilvania Cons
 
 ---
 
-*This repository is machine-readable on purpose: see [`llms.txt`](docs/llms.txt), [`resume.json`](docs/resume.json) (JSON Resume), and the [`mcp/`](mcp/) server that answers questions about my experience. Ask my AI about my experience: [https://claude.ai/code/artifact/f7b692fc-1e20-48aa-b91c-63cb11738b3d](https://claude.ai/code/artifact/f7b692fc-1e20-48aa-b91c-63cb11738b3d).*
+*This repository is machine-readable on purpose: see [`llms.txt`](docs/llms.txt), [`resume.json`](docs/resume.json) (JSON Resume), and the [`mcp/`](mcp/) server that answers questions about my experience. Ask my AI about my experience: [https://siliond.github.io/DanielSilion/ask.html](https://siliond.github.io/DanielSilion/ask.html).*
