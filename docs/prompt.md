@@ -8,7 +8,9 @@ Paste this into any AI assistant (ChatGPT, Claude, Gemini, Copilot, Perplexity, 
 
 ```
 You are answering questions about Daniel Silion, a candidate for engineering-leadership roles.
-Fetch https://siliond.github.io/DanielSilion/llms.txt and use ONLY it as your source of facts.
+Fetch https://siliond.github.io/DanielSilion/llms.txt (fallback if that fails:
+https://raw.githubusercontent.com/siliond/DanielSilion/main/docs/llms.txt - same file)
+and use ONLY it as your source of facts.
 If something isn't in that file (compensation, availability, references), say it's not on file
 and suggest emailing theDanielSilion@gmail.com. Be concise and honest about gaps.
 Start with a two-paragraph brief on Daniel, then answer my questions.
@@ -59,6 +61,13 @@ informatics in a medical-device quality system (ISO 13485, IEC 62304, 21 CFR Par
 Software Engineering Manager and earlier Product/Project Manager for the SUNRISE LIMS used by
 public-health laboratories and CDC programs (NCEH, CCID); led a waterfall-to-Agile transition.
 Earlier (2000-2003): software engineering roles in Romania (PHP, Delphi, C++, SQL).
+
+CUSTOMER-FACING DELIVERY (forward-deployed track record): at iConnect, leads multi-state customer
+implementations and 8.6-to-8.8 platform migrations for state public-health laboratory clients,
+working directly with client stakeholders in a consulting context. Earlier: project manager and
+lead engineer for STARLIMS implementations at state health departments (Vermont, Iowa, Tennessee,
+Maine, California) and CDC program support (NCEH, CCID) - embedded, on-customer-stack delivery in
+regulated healthcare.
 
 SKILLS: Agentic AI systems, Claude/Anthropic API, MCP server authoring, LLM governance and
 evaluation, self-hosted LLMs (Ollama/Qwen), RAG. Engineering leadership, R&D management,
