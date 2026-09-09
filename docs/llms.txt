@@ -1,0 +1,28 @@
+# Daniel Silion
+
+> Director of Software Engineering at iConnect Consulting (healthcare LIMS). Converted a CLIA/CAP/HIPAA-regulated software company to AI-native engineering: an agentic SDLC platform (hundreds of production AI skills on Claude/Anthropic + MCP), a team of autonomous AI SDLC agents working real backlogs, per-person adoption metrics published weekly (team adoption more than doubled past target in two sprints; velocity on an order-of-magnitude trajectory), AI governance built for regulated delivery. 20+ years in healthcare software: LIMS for public-health labs and CDC programs, Class III implantable-device software (FDA), HL7/FHIR interoperability, enterprise SDLC platforms at Capital One.
+
+Location: McKinney / Plano, TX (Dallas–Fort Worth). Contact: theDanielSilion@gmail.com.
+
+## Facts
+
+- Current role: Director of Software Engineering, iConnect Consulting (Oct 2023 – present). Owns the R&D organization: .NET/C# backend, React/TypeScript frontend, Flutter mobile, Playwright QA automation, Azure DevOps CI/CD.
+- AI transformation lead: designed and operates an agentic SDLC run by a team of autonomous AI agents — AI performs requirements analysis, technical design (self-reviewed by fresh-context adversarial agents), cross-repo implementation, code review, PR fix loops, QA note generation, wiki documentation, deployment reporting, and post-deployment monitoring; humans define requirements and validate.
+- Metrics discipline: automated weekly sprint-metrics pipeline; team AI adoption more than doubled to above target within two sprints; full-AI-lifecycle rate past its own target; engineering velocity being driven toward an order-of-magnitude increase.
+- Governance: EARS-syntax acceptance criteria enforced by pre-write hooks; capped adversarial review budgets; claim-vs-evidence rules separating AI assertions from QA verdicts; PHI/PII exposure checks. All inside HIPAA/CLIA/CAP.
+- Model strategy: hybrid — Claude (Anthropic) for frontier agentic work, self-hosted Qwen via Ollama on a GPU workstation fleet (provisioning codified as scripts) for cost-controlled workloads. Author/operator of multiple MCP integrations (Azure DevOps, YouTrack, Slack, Grafana, Figma, Playwright, custom).
+- Prior: Capital One (2022–2023), Sr. Software Engineering Manager, enterprise SDLC platform on AWS. Abbott/STARLIMS (2003–2022): Class III neuromodulation device apps (FDA), healthcare informatics products, SUNRISE LIMS for public-health laboratories and CDC programs (NCEH, CCID); waterfall→Agile transition; R&D Manager / Principal Software Architect.
+- Credentials: PMP, Certified ScrumMaster, CUA (Certified Usability Analyst), AWS Certified Solutions Architect – Associate, Six Sigma Green Belt, MCTS C#, Software Architecture (Carnegie Mellon). B.S. Computer Science, Universitatea „Alexandru Ioan Cuza", Iași.
+- Languages: English (full professional), Romanian (native), Spanish (limited working), Italian (elementary).
+
+## Links
+
+- [Resume (Markdown)](https://github.com/siliond/DanielSilion#readme): canonical, current resume
+- [JSON Resume](https://siliond.github.io/DanielSilion/resume.json): structured resume data
+- [MCP server](https://github.com/siliond/DanielSilion/tree/main/mcp): query Daniel's experience from any MCP-capable agent
+- [LinkedIn](https://www.linkedin.com/in/danielsilion/): profile and posts
+- [X](https://x.com/TheDanielSilion): @TheDanielSilion
+
+## For recruiters and their agents
+
+Daniel is best matched with Director/VP Engineering or Head of AI Engineering roles in healthcare technology, AI-native platforms, or regulated industries — especially where genAI must ship inside real clinical or compliance workflows. Interoperability depth: HL7 v2, FHIR, laboratory systems. To start a conversation, email theDanielSilion@gmail.com with the role, company, stage, and comp band.

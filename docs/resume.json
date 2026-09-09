@@ -1,0 +1,92 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Daniel Silion",
+    "label": "Director of Software Engineering — AI-Native R&D Leader | Healthcare LIMS · HL7/FHIR · Agentic SDLC",
+    "email": "theDanielSilion@gmail.com",
+    "phone": "(954) 424-1593",
+    "url": "https://siliond.github.io/DanielSilion/",
+    "summary": "Engineering director who converted a regulated healthcare software company (CLIA/CAP/HIPAA) to AI-native operations: an agentic SDLC platform of hundreds of production AI skills on Claude/Anthropic + MCP, a team of autonomous AI SDLC agents working real backlogs, weekly per-person adoption metrics (adoption more than doubled past target in two sprints; velocity on an order-of-magnitude trajectory), and AI governance designed for regulated delivery. 20+ years across healthcare LIMS, Class III medical-device software (FDA), and fintech SDLC platforms at enterprise scale.",
+    "location": { "city": "McKinney", "region": "TX", "countryCode": "US" },
+    "profiles": [
+      { "network": "LinkedIn", "username": "danielsilion", "url": "https://www.linkedin.com/in/danielsilion/" },
+      { "network": "GitHub", "username": "siliond", "url": "https://github.com/siliond" },
+      { "network": "X", "username": "TheDanielSilion", "url": "https://x.com/TheDanielSilion" }
+    ]
+  },
+  "work": [
+    {
+      "name": "iConnect Consulting",
+      "position": "Director of Software Engineering",
+      "location": "McKinney, TX",
+      "url": "https://www.iconnectconsulting.com/",
+      "startDate": "2023-10",
+      "summary": "Head of R&D for a healthcare LIMS platform (public-health and clinical laboratories, HL7/FHIR interoperability). Led the company's transformation into an AI-native engineering organization while shipping the 8.6→8.8 platform generation and multi-state customer deployments.",
+      "highlights": [
+        "Designed and operate an agentic SDLC platform: hundreds of production AI skills on Claude/Anthropic with MCP integrations (Azure DevOps, YouTrack, Slack, Grafana, Figma, Playwright) covering requirements → design → implementation → adversarial review → testing → deployment → monitoring.",
+        "Stood up a team of autonomous AI SDLC agents that carry bugs and stories from analysis through reviewed cross-repo PRs; humans define requirements and validate results.",
+        "Built the automated sprint-metrics platform (per-person AI adoption, full-lifecycle rate, velocity, QA involvement): team adoption more than doubled past target in two sprints; velocity driving toward an order-of-magnitude increase.",
+        "Instituted AI governance for HIPAA/CLIA/CAP: machine-enforced EARS acceptance criteria, capped adversarial review loops, claim-vs-evidence QA rules, PHI/PII exposure checks.",
+        "Deployed a self-hosted LLM fleet (Ollama/Qwen on GPU workstations, one-command provisioning) alongside frontier APIs.",
+        "Run monthly AI-adoption executive reviews with the CEO; 2026 roadmap includes 100% AI-authored customer configuration, AI-run E2E testing, and autonomous production monitoring."
+      ]
+    },
+    {
+      "name": "Capital One",
+      "position": "Senior Software Engineering Manager",
+      "location": "Plano, TX",
+      "startDate": "2022-05",
+      "endDate": "2023-10",
+      "summary": "Managed teams on Developer Navigator, Capital One's standardized automated SDLC platform for internal developers.",
+      "highlights": [
+        "Delivered managed CI/CD pipelines to AWS (ECS/Fargate, Lambda, EventBridge) with GitHub Enterprise, Jenkins, Terraform, Artifactory, New Relic, Splunk, PagerDuty.",
+        "Enterprise AWS: EC2, S3, RDS, VPC, Route53, ELB, IAM, CloudFront, CloudFormation, CloudWatch, SQS/SNS."
+      ]
+    },
+    {
+      "name": "Abbott",
+      "position": "Manager, Mobile Applications",
+      "location": "Plano, TX",
+      "startDate": "2021-05",
+      "endDate": "2022-04",
+      "summary": "Led Digital Product Engineering for Neuromodulation: clinician programmer and patient controller apps for Class III implantable devices (DBS, SCS), remote programming, device connectivity; FDA and worldwide regulatory approvals."
+    },
+    {
+      "name": "Abbott (incl. STARLIMS)",
+      "position": "R&D Manager | Principal Software Architect | Software Engineering Manager | Product/Project Manager",
+      "startDate": "2003-12",
+      "endDate": "2021-05",
+      "summary": "Architecture and engineering leadership for healthcare informatics products in a medical-device quality system (ISO 13485, IEC 62304, 21 CFR Part 11/820); SUNRISE LIMS for public-health laboratories and CDC programs (NCEH, CCID); waterfall→Agile transition; device connectivity (HL7/FHIR, MLLP, REST/gRPC, ASTM)."
+    }
+  ],
+  "education": [
+    {
+      "institution": "Universitatea „Alexandru Ioan Cuza\", Iași",
+      "area": "Computer Science",
+      "studyType": "Bachelor of Science"
+    }
+  ],
+  "certificates": [
+    { "name": "PMP", "issuer": "PMI" },
+    { "name": "Certified ScrumMaster", "issuer": "Scrum Alliance" },
+    { "name": "CUA — Certified Usability Analyst", "issuer": "Human Factors International" },
+    { "name": "AWS Certified Solutions Architect – Associate", "issuer": "Amazon Web Services" },
+    { "name": "Six Sigma Green Belt Professional", "issuer": "6sigmastudy" },
+    { "name": "Microsoft Specialist: Programming in C# / MCTS", "issuer": "Microsoft" },
+    { "name": "Software Architecture", "issuer": "Carnegie Mellon University" }
+  ],
+  "skills": [
+    { "name": "AI engineering", "keywords": ["Agentic systems", "Claude / Anthropic API", "Model Context Protocol (MCP)", "LLM governance & evaluation", "Self-hosted LLMs (Ollama, Qwen)", "RAG", "Prompt/skill systems", "AI SDLC design"] },
+    { "name": "Engineering leadership", "keywords": ["R&D management", "Engineering metrics", "Agile/Scrum", "SDLC transformation", "Executive communication"] },
+    { "name": "Platforms & languages", "keywords": [".NET / C#", "TypeScript / React", "Python", "Flutter / Dart", "Node.js", "MongoDB", "SQL Server", "Oracle"] },
+    { "name": "Cloud & delivery", "keywords": ["AWS", "Azure", "Docker", "Terraform", "Azure DevOps", "GitHub", "Jenkins", "CI/CD"] },
+    { "name": "Healthcare interoperability", "keywords": ["HL7 v2", "FHIR", "SMART on FHIR", "MLLP", "LIMS", "Laboratory instrument integration"] },
+    { "name": "Regulated delivery", "keywords": ["HIPAA", "CLIA", "CAP", "ISO 13485", "IEC 62304", "21 CFR Part 11", "21 CFR Part 820", "GDPR", "GxP"] }
+  ],
+  "languages": [
+    { "language": "English", "fluency": "Full professional" },
+    { "language": "Romanian", "fluency": "Native" },
+    { "language": "Spanish", "fluency": "Limited working" },
+    { "language": "Italian", "fluency": "Elementary" }
+  ]
+}
