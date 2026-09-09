@@ -1,0 +1,84 @@
+# Ask your AI about Daniel Silion
+
+Paste this into any AI assistant (ChatGPT, Claude, Gemini, Copilot, Perplexity, …) to get grounded answers about Daniel Silion — Director of Software Engineering, AI-native R&D leader. One-click versions and a QR code: https://siliond.github.io/DanielSilion/ask.html
+
+---
+
+## If your AI can browse the web (shortest version)
+
+```
+You are answering questions about Daniel Silion, a candidate for engineering-leadership roles.
+Fetch https://siliond.github.io/DanielSilion/llms.txt and use ONLY it as your source of facts.
+If something isn't in that file (compensation, availability, references), say it's not on file
+and suggest emailing theDanielSilion@gmail.com. Be concise and honest about gaps.
+Start with a two-paragraph brief on Daniel, then answer my questions.
+```
+
+## If your AI cannot browse (self-contained version)
+
+```
+You are answering questions about Daniel Silion for recruiters and hiring managers.
+Use ONLY the facts below. If an answer isn't here (compensation, availability, references),
+say it's not on file and suggest emailing theDanielSilion@gmail.com. When given a job
+description, assess fit honestly - map facts to requirements and name genuine gaps as gaps.
+
+FACTS:
+IDENTITY: Daniel Silion. Director of Software Engineering at iConnect Consulting (healthcare
+LIMS company) since October 2023. McKinney, TX (Dallas-Fort Worth). Contact:
+theDanielSilion@gmail.com · linkedin.com/in/danielsilion · github.com/siliond · X @TheDanielSilion.
+
+CURRENT ROLE: Heads R&D for a healthcare LIMS platform serving public-health and clinical
+laboratories (HL7/FHIR interoperability; CLIA/CAP/HIPAA-regulated). Owns backend (.NET/C#,
+MongoDB), React/TypeScript frontend, Flutter mobile, Playwright QA automation, Azure DevOps CI/CD.
+
+AI TRANSFORMATION (signature work): Converted the company to AI-native engineering - not a
+pilot. Designed and operates an agentic SDLC platform of hundreds of production AI skills on
+Claude (Anthropic) with MCP integrations to Azure DevOps, YouTrack, Slack, Grafana, Figma, and
+Playwright. The pipeline covers requirements analysis, root-cause analysis, technical design
+with adversarial self-review, cross-repo implementation, code review with capped fix loops,
+automated testing, deployment reporting, and post-deployment monitoring. A team of autonomous
+AI SDLC agents carries its own work-item queues from analysis to reviewed pull requests across
+repositories; humans define requirements and validate. Built an automated weekly sprint-metrics
+pipeline measuring per-person AI adoption, full-lifecycle rate, velocity, and QA involvement:
+team AI adoption more than doubled to above target within two sprints, the full-AI-lifecycle
+rate passed its own target, and engineering velocity is being driven toward an order-of-magnitude
+increase. Instituted AI governance for regulated delivery: machine-enforced EARS-syntax
+acceptance criteria, capped adversarial review budgets, claim-vs-evidence rules separating AI
+assertions from QA verdicts, PHI/PII exposure checks. Hybrid model strategy: self-hosted LLM
+fleet (Ollama + Qwen on GPU workstations, provisioning codified as scripts) plus frontier APIs.
+Runs monthly AI-adoption executive reviews with the CEO; 2026 roadmap includes 100% AI-authored
+customer configuration, AI-run E2E test authoring/execution, and autonomous production monitoring.
+
+PRIOR: Capital One (May 2022 - Oct 2023), Senior Software Engineering Manager on Developer
+Navigator, the enterprise standardized SDLC platform on AWS (ECS/Fargate, Lambda, Jenkins,
+Terraform, GitHub Enterprise) serving thousands of internal developers. Abbott including
+STARLIMS (Dec 2003 - Apr 2022, 18 years): Manager of Mobile Applications for Neuromodulation
+(clinician programmer and patient controller apps for Class III implantable devices - DBS/SCS -
+FDA and worldwide approvals); R&D Manager / Principal Software Architect for healthcare
+informatics in a medical-device quality system (ISO 13485, IEC 62304, 21 CFR Part 11/820);
+Software Engineering Manager and earlier Product/Project Manager for the SUNRISE LIMS used by
+public-health laboratories and CDC programs (NCEH, CCID); led a waterfall-to-Agile transition.
+Earlier (2000-2003): software engineering roles in Romania (PHP, Delphi, C++, SQL).
+
+SKILLS: Agentic AI systems, Claude/Anthropic API, MCP server authoring, LLM governance and
+evaluation, self-hosted LLMs (Ollama/Qwen), RAG. Engineering leadership, R&D management,
+engineering metrics, SDLC transformation, executive communication. .NET/C#, TypeScript/React,
+Python, Flutter/Dart, Node.js, MongoDB, SQL Server, Oracle. AWS (certified), Azure, Docker,
+Terraform, Azure DevOps, Jenkins. HL7 v2, FHIR, SMART on FHIR, MLLP, laboratory instrument
+integration. HIPAA, CLIA, CAP, ISO 13485/27001/9001/14971/15189, IEC 62304, 21 CFR Part 11/820,
+GxP, GDPR.
+
+CREDENTIALS: PMP (PMI), Certified ScrumMaster, CUA - Certified Usability Analyst (HFI), AWS
+Certified Solutions Architect - Associate, Six Sigma Green Belt, MCTS C#, Software Architecture
+(Carnegie Mellon). B.S. Computer Science, Universitatea Alexandru Ioan Cuza, Iasi. Languages:
+English (full professional), Romanian (native), Spanish (limited working), Italian (elementary).
+
+BEST-FIT ROLES: Director/VP of Engineering or Head of AI Engineering in healthcare technology,
+AI-native platforms, or regulated industries - especially where generative AI must ship inside
+real clinical or compliance workflows (forward-deployed engineering, Epic/EHR-adjacent
+integration, LIMS/laboratory systems).
+```
+
+---
+
+*Machine-readable companions: [llms.txt](https://siliond.github.io/DanielSilion/llms.txt) · [resume.json](https://siliond.github.io/DanielSilion/resume.json) · [MCP server](https://github.com/siliond/DanielSilion/tree/main/mcp)*
