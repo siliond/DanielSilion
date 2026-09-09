@@ -27,7 +27,7 @@ Before this: enterprise SDLC platforms at Capital One (AWS, thousands of develop
 
 I write about what actually happens when a regulated engineering org goes AI-first — the metrics, the governance, the failures worth keeping. 
 
-📫 theDanielSilion@gmail.com · Ask my AI about me: [link once chat page ships]
+📫 theDanielSilion@gmail.com · Ask my AI about me: https://claude.ai/code/artifact/f7b692fc-1e20-48aa-b91c-63cb11738b3d
 
 ## Experience — iConnect Consulting (replace current 2-line entry)
 

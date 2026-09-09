@@ -19,6 +19,7 @@ Location: McKinney / Plano, TX (Dallas–Fort Worth). Contact: theDanielSilion@g
 
 - [Resume (Markdown)](https://github.com/siliond/DanielSilion#readme): canonical, current resume
 - [JSON Resume](https://siliond.github.io/DanielSilion/resume.json): structured resume data
+- [Ask my AI](https://claude.ai/code/artifact/f7b692fc-1e20-48aa-b91c-63cb11738b3d): a grounded chat agent answering questions about Daniel from this same fact file
 - [MCP server](https://github.com/siliond/DanielSilion/tree/main/mcp): query Daniel's experience from any MCP-capable agent
 - [LinkedIn](https://www.linkedin.com/in/danielsilion/): profile and posts
 - [X](https://x.com/TheDanielSilion): @TheDanielSilion
