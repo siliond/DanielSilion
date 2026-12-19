@@ -20,13 +20,7 @@ Zero dependencies — plain Node.js (≥18) over stdio. Facts are served from th
 git clone https://github.com/siliond/DanielSilion.git
 ```
 
-**Claude Code:**
-
-```bash
-claude mcp add danielsilion -- node ./DanielSilion/mcp/server.js
-```
-
-**Claude Desktop / any MCP client** (`claude_desktop_config.json`):
+**Any MCP client** — register the server as a stdio server running `node` with the path to `mcp/server.js`. Most desktop and CLI MCP clients use an `mcpServers` entry in their JSON config file:
 
 ```json
 {

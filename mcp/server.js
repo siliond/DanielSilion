@@ -8,8 +8,8 @@
  *   ../docs/resume.json — JSON Resume
  *   ../docs/llms.txt    — condensed fact file
  *
- * Usage (Claude Code):   claude mcp add danielsilion -- node <path-to>/mcp/server.js
- * Usage (Claude Desktop): add to mcpServers in claude_desktop_config.json
+ * Usage (any MCP client): register as a stdio server — command `node`,
+ *   args ["<path-to>/mcp/server.js"] (e.g. an mcpServers entry in the client's config).
  */
 'use strict';
 const fs = require('fs');

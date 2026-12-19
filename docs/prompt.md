@@ -1,6 +1,6 @@
 # Ask your AI about Daniel Silion
 
-Paste this into any AI assistant (ChatGPT, Claude, Gemini, Copilot, Perplexity, …) to get grounded answers about Daniel Silion — Director of Software Engineering, AI-native R&D leader. One-click versions and a QR code: https://siliond.github.io/DanielSilion/ask.html
+Paste this into any AI assistant (ChatGPT, Gemini, Copilot, Perplexity, …) to get grounded answers about Daniel Silion — Director of Software Engineering, AI-native R&D leader. One-click versions and a QR code: https://siliond.github.io/DanielSilion/ask.html
 
 ---
 
@@ -25,35 +25,23 @@ say it's not on file and suggest emailing theDanielSilion@gmail.com. When given 
 description, assess fit honestly - map facts to requirements and name genuine gaps as gaps.
 
 FACTS:
-IDENTITY: Daniel Silion. Director of Software Engineering at iConnect Consulting (healthcare
-LIMS company) since October 2023. McKinney, TX (Dallas-Fort Worth). Contact:
+IDENTITY: Daniel Silion. Director of Software Engineering at iConnect Consulting since October
+2023. SUMMARY: Engineering leader who has operationalized an end-to-end AI-native SDLC inside a CLIA-, CAP-, and HIPAA-regulated software company. Twenty-plus years delivering commercial B2B healthcare and public-health platforms, FDA Class III medical-device software, HL7/FHIR interoperability, and enterprise SDLC platforms at Capital One. At iConnect Consulting, I report to the CEO, lead the software engineering organization, and built the company's AI-native engineering platform and automated verification harness—scaling end-to-end AI-native SDLC adoption to ~80% and up to 2× sprint velocity in peak sprints under risk-gated AI governance. Active IAPP Professional Member and AIGP Exam Candidate (In Progress, BoK v2.1). McKinney, TX (Dallas-Fort Worth). Contact:
 theDanielSilion@gmail.com · linkedin.com/in/danielsilion · github.com/siliond · X @TheDanielSilion.
 
-CURRENT ROLE: Heads R&D for a healthcare LIMS platform serving public-health and clinical
-laboratories (HL7/FHIR interoperability; CLIA/CAP/HIPAA-regulated). Owns backend (.NET/C#,
-MongoDB), React/TypeScript frontend, Flutter mobile, Playwright QA automation, Azure DevOps CI/CD.
+CURRENT ROLE: Director of Software Engineering at iConnect Consulting (Oct 2023 - present). Member of the leadership team reporting to the CEO, leading multi-disciplinary engineering teams (backend .NET/C#, React/TypeScript, Flutter mobile, UX/UI, and integration engineering), with engineering managers and the lead architect reporting to me. Set R&D AI adoption goals and governance standards; run the operating rhythm of executive updates and sprint-metrics reporting; led the move to weekly sprints; and secured CEO approval for AI tooling and self-hosted LLM investment.
 
-AI TRANSFORMATION (signature work): Converted the company to AI-native engineering - not a
-pilot. Designed and operates an agentic SDLC platform of hundreds of production AI skills on
-Claude (Anthropic) with MCP integrations to Azure DevOps, YouTrack, Slack, Grafana, Figma, and
-Playwright. The pipeline covers requirements analysis, root-cause analysis, technical design
-with adversarial self-review, cross-repo implementation, code review with capped fix loops,
-automated testing, deployment reporting, and post-deployment monitoring. A team of autonomous
-AI SDLC agents carries its own work-item queues from analysis to reviewed pull requests across
-repositories; humans define requirements and validate. Built an automated weekly sprint-metrics
-pipeline measuring per-person AI adoption, full-lifecycle rate, velocity, and QA involvement:
-team AI adoption more than doubled to above target within two sprints, the full-AI-lifecycle
-rate passed its own target, and engineering velocity is being driven toward an order-of-magnitude
-increase. Instituted AI governance for regulated delivery: machine-enforced EARS-syntax
-acceptance criteria, capped adversarial review budgets, claim-vs-evidence rules separating AI
-assertions from QA verdicts, PHI/PII exposure checks. Hybrid model strategy: self-hosted LLM
-fleet (Ollama + Qwen on GPU workstations, provisioning codified as scripts) plus frontier APIs.
-Runs monthly AI-adoption executive reviews with the CEO; 2026 roadmap includes 100% AI-authored
-customer configuration, AI-run E2E test authoring/execution, and autonomous production monitoring.
+AI-NATIVE SDLC (signature work):
+- AI-Native SDLC & Velocity: Built an end-to-end AI-native SDLC (harness engineering) with automated API/UI verification and review gates, scaling adoption to ~80% and up to 2× sprint velocity in peak sprints—culminating in piloted unattended multi-repo agent delivery from spec to verified PRs.
+- Governed AI Operations: Instituted risk-gated AI safety controls, deployed local-LLM error triage, and scaled AI-assisted client configuration delivery to >80% of recent customer-config commits.
+- Multi-Client B2B Delivery: Direct engineering delivery across ~10 concurrent regulated B2B client portals (release candidate / customer acceptance), leading the engineering organization in resolving 1,700+ client issues across 30+ accounts in 2026 and automating repeatable client migrations.
+- Platform Modernization: Upgraded the core platform to .NET 10 LTS, unified product generations on a single Extension Service, nearly tripled concurrent user capacity, and oversaw modernization of ~100 report templates with automated PDF verification.
 
-PRIOR: Capital One (May 2022 - Oct 2023), Senior Software Engineering Manager on Developer
-Navigator, the enterprise standardized SDLC platform on AWS (ECS/Fargate, Lambda, Jenkins,
-Terraform, GitHub Enterprise) serving thousands of internal developers. Abbott including
+AI GOVERNANCE & MEMBERSHIP: IAPP Professional Member (Nov 2026 - Present). IAPP Artificial Intelligence Governance Professional (AIGP) - Exam Candidate (In Progress, BoK v2.1; self-directed preparation, exam not yet scheduled). AIGP is an exam-candidate status, not an earned certification.
+
+PRIOR: Capital One (May 2022 - Oct 2023), Senior Software Engineering Manager;
+directly managed a team of about 12 people on Developer Navigator, Capital One's internal software factory: a standardized, automated SDLC platform for internal developers. Platform stack:
+AWS (ECS/Fargate, Lambda, Jenkins, Terraform, GitHub Enterprise). Abbott including
 STARLIMS (Dec 2003 - Apr 2022, 18 years): Manager of Mobile Applications for Neuromodulation
 (clinician programmer and patient controller apps for Class III implantable devices - DBS/SCS -
 FDA and worldwide approvals); R&D Manager / Principal Software Architect for healthcare
@@ -62,14 +50,13 @@ Software Engineering Manager and earlier Product/Project Manager for the SUNRISE
 public-health laboratories and CDC programs (NCEH, CCID); led a waterfall-to-Agile transition.
 Earlier (2000-2003): software engineering roles in Romania (PHP, Delphi, C++, SQL).
 
-CUSTOMER-FACING DELIVERY (forward-deployed track record): at iConnect, leads multi-state customer
-implementations and 8.6-to-8.8 platform migrations for state public-health laboratory clients,
-working directly with client stakeholders in a consulting context. Earlier: project manager and
+CUSTOMER-FACING DELIVERY (forward-deployed track record): at iConnect, directs engineering delivery across ~10 concurrent regulated B2B client portals and
+automates repeatable client migrations, working with client stakeholders in a consulting context. Earlier: project manager and
 lead engineer for STARLIMS implementations at state health departments (Vermont, Iowa, Tennessee,
 Maine, California) and CDC program support (NCEH, CCID) - embedded, on-customer-stack delivery in
 regulated healthcare.
 
-SKILLS: Agentic AI systems, Claude/Anthropic API, MCP server authoring, LLM governance and
+SKILLS: Agentic AI systems, AI-native SDLC, harness engineering, software factory, automated API/UI verification, MCP server authoring, LLM governance and
 evaluation, self-hosted LLMs (Ollama/Qwen), RAG. Engineering leadership, R&D management,
 engineering metrics, SDLC transformation, executive communication. .NET/C#, TypeScript/React,
 Python, Flutter/Dart, Node.js, MongoDB, SQL Server, Oracle. AWS (certified), Azure, Docker,
