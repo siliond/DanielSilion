@@ -2,34 +2,37 @@
 
 McKinney, TX | (954) 424-1593 | [theDanielSilion@gmail.com](mailto:theDanielSilion@gmail.com) | [LinkedIn](https://www.linkedin.com/in/danielsilion/) | [X @TheDanielSilion](https://x.com/TheDanielSilion) | [GitHub](https://github.com/siliond)
 
-## DIRECTOR OF SOFTWARE ENGINEERING — AI-NATIVE R&D LEADER
+**Live site:** [https://siliond.github.io/DanielSilion/](https://siliond.github.io/DanielSilion/) · Ask your AI about me: [siliond.github.io/DanielSilion/ask.html](https://siliond.github.io/DanielSilion/ask.html)
 
-Engineering director who **converted a regulated healthcare software company to AI-native operations** — not a pilot, not a copilot rollout: a team of autonomous AI SDLC agents in daily production, per-person adoption metrics published weekly, and governance built for CLIA/CAP/HIPAA constraints. 20+ years across healthcare LIMS, medical devices (Class III, FDA), and fintech at enterprise scale; PMP, CSM, CUA, AWS-certified architect.
+## DIRECTOR OF SOFTWARE ENGINEERING — AI-NATIVE SDLC & AUTOMATED VERIFICATION
 
-**What I do:** build organizations where humans define and validate while AI agents design, implement, review, test, and monitor — and prove it with numbers.
+Engineering leader who has operationalized an end-to-end AI-native SDLC inside a CLIA-, CAP-, and HIPAA-regulated software company. Twenty-plus years delivering commercial B2B healthcare and public-health platforms, FDA Class III medical-device software, HL7/FHIR interoperability, and enterprise SDLC platforms at Capital One. At iConnect Consulting, I report to the CEO, lead the software engineering organization, and built the company's AI-native engineering platform and automated verification harness—scaling end-to-end AI-native SDLC adoption to ~80% and up to 2× sprint velocity in peak sprints under risk-gated AI governance. Active IAPP Professional Member and AIGP Exam Candidate (In Progress, BoK v2.1).
 
-## SIGNATURE WORK — AI TRANSFORMATION AT iCONNECT CONSULTING
+PMP, CSM, CUA, AWS-certified architect.
 
-- **Agentic SDLC platform** (Claude / Anthropic + MCP): hundreds of production AI skills orchestrating the full lifecycle — requirements → RCA/technical design → cross-repo implementation → adversarial code review → automated testing → deployment → post-deployment monitoring — integrated with Azure DevOps, YouTrack, Slack, Grafana, Figma, and Playwright via MCP.
-- **A team of autonomous AI SDLC agents** — analyst, designer, implementer, reviewer, tester — holding their own work-item queues: they pick up bugs and stories, write adversarially self-reviewed designs, implement across repositories, open PRs, and answer review threads; humans define requirements and merge.
-- **Measured adoption, not claimed adoption:** built an automated sprint-metrics pipeline (per-person AI adoption, full-lifecycle rate, velocity, QA involvement, gamified leaderboards) publishing to the team wiki weekly. Team AI adoption **more than doubled to above target within two sprints**, full-AI-lifecycle rate past its own target — and engineering velocity on a **trajectory toward an order-of-magnitude increase**.
-- **AI governance in a regulated environment:** machine-enforced quality gates (EARS-syntax acceptance criteria, adversarial review loops with capped budgets, claim-vs-evidence rules for AI test verdicts, PHI/PII exposure checks) — designed so AI speed never outruns HIPAA/CLIA/CAP discipline.
-- **Hybrid model strategy:** self-hosted LLM fleet (Ollama + Qwen on GPU workstations, provisioning codified as one-command scripts) for cost-controlled agentic workloads, with escalation to frontier APIs.
-- **Executive operating rhythm:** monthly AI-adoption reviews with the CEO; 2026 goals decomposed into quarterly deliverables — 100% AI-authored customer configuration, AI-run E2E test authoring and execution, autonomous production monitoring and triage.
+## SIGNATURE WORK — AI-NATIVE SDLC AT iCONNECT CONSULTING
+
+- **AI-Native SDLC & Velocity:** Built an end-to-end AI-native SDLC (harness engineering) with automated API/UI verification and review gates, scaling adoption to ~80% and up to 2× sprint velocity in peak sprints—culminating in piloted unattended multi-repo agent delivery from spec to verified PRs.
+- **Governed AI Operations:** Instituted risk-gated AI safety controls, deployed local-LLM error triage, and scaled AI-assisted client configuration delivery to >80% of recent customer-config commits.
+- **Multi-Client B2B Delivery:** Direct engineering delivery across ~10 concurrent regulated B2B client portals (release candidate / customer acceptance), leading the engineering organization in resolving 1,700+ client issues across 30+ accounts in 2026 and automating repeatable client migrations.
+- **Platform Modernization:** Upgraded the core platform to .NET 10 LTS, unified product generations on a single Extension Service, nearly tripled concurrent user capacity, and oversaw modernization of ~100 report templates with automated PDF verification.
 
 ## PROFESSIONAL EXPERIENCE
 
 ### iConnect Consulting — Director of Software Engineering | 10/2023 – Present (McKinney, TX)
 
-Head of R&D for a healthcare LIMS platform (public-health and clinical laboratories; HL7/FHIR interoperability; CLIA/CAP/HIPAA). Own the product engineering organization end to end: backend (.NET 10 / C#, MongoDB), React/TypeScript frontend, Flutter mobile, Playwright test automation, Azure DevOps CI/CD.
+Member of the leadership team reporting to the CEO, leading multi-disciplinary engineering teams (backend .NET/C#, React/TypeScript, Flutter mobile, UX/UI, and integration engineering), with engineering managers and the lead architect reporting to me. Set R&D AI adoption goals and governance standards; run the operating rhythm of executive updates and sprint-metrics reporting; led the move to weekly sprints; and secured CEO approval for AI tooling and self-hosted LLM investment.
 
-- Led the company's transformation into an AI-driven engineering organization (see Signature Work above) while shipping the LIMS 8.6 → 8.8 platform generation, customer migrations, and multi-state deployments.
-- Modernized the SDLC: trunk-based flows with AI review/fix loops, automated release reporting, config-as-code with auto-deploy pipelines, synthetic QA patrols over the customer portfolio.
-- Interoperability: HL7 v2 / FHIR, LIMS↔EHR integrations, laboratory instrument and state-reporting pipelines.
+- **AI-Native SDLC & Velocity:** Built an end-to-end AI-native SDLC (harness engineering) with automated API/UI verification and review gates, scaling adoption to ~80% and up to 2× sprint velocity in peak sprints—culminating in piloted unattended multi-repo agent delivery from spec to verified PRs.
+- **Governed AI Operations:** Instituted risk-gated AI safety controls, deployed local-LLM error triage, and scaled AI-assisted client configuration delivery to >80% of recent customer-config commits.
+- **Multi-Client B2B Delivery:** Direct engineering delivery across ~10 concurrent regulated B2B client portals (release candidate / customer acceptance), leading the engineering organization in resolving 1,700+ client issues across 30+ accounts in 2026 and automating repeatable client migrations.
+- **Platform Modernization:** Upgraded the core platform to .NET 10 LTS, unified product generations on a single Extension Service, nearly tripled concurrent user capacity, and oversaw modernization of ~100 report templates with automated PDF verification.
+
+Healthcare LIMS platform for public-health and clinical laboratories; interoperability across HL7 v2 / FHIR, LIMS↔EHR integrations, and laboratory instrument and state-reporting pipelines.
 
 ### Capital One — Senior Software Engineering Manager | 05/2022 – 10/2023 (Plano, TX)
 
-Managed teams on Developer Navigator — Capital One's standardized, automated SDLC platform for thousands of internal developers.
+Directly managed a team of about 12 people on Developer Navigator, Capital One's internal software factory: a standardized, automated SDLC platform for internal developers.
 
 - Delivered managed CI/CD pipelines to AWS (ECS/Fargate, Lambda, EventBridge) with full orchestration: GitHub Enterprise, Jenkins, Terraform, Artifactory, distributed tracing (New Relic), logging (Splunk), alerting (PagerDuty).
 - AWS at enterprise scale: EC2, S3, RDS, VPC, Route53, ELB, IAM, CloudFront, CloudFormation, CloudWatch, SQS/SNS.
@@ -50,7 +53,7 @@ Software engineering roles at Elsaco, InfoTip, Electrocontact, Transilvania Cons
 
 ## TECHNICAL ENVIRONMENT
 
-**AI engineering:** Claude / Anthropic API, agentic orchestration, MCP servers (author & operator), prompt/skill systems, LLM evaluation and governance, self-hosted LLMs (Ollama, Qwen), RAG, GitHub Copilot; AI SDLC design.
+**AI engineering:** AI-native SDLC, harness engineering, software factory, agentic orchestration, automated API/UI verification, MCP servers (author & operator), prompt/skill systems, LLM evaluation and governance, self-hosted LLMs (Ollama, Qwen), RAG, GitHub Copilot; AI SDLC design.
 **Platforms & languages:** .NET 10 / C# 14, TypeScript/React, Python, Flutter/Dart, Node.js; MongoDB, SQL Server, Oracle.
 **Cloud & delivery:** AWS (certified), Azure, Docker, Terraform, Azure DevOps, GitHub, Jenkins; CI/CD at enterprise scale.
 **Healthcare interoperability:** HL7 v2, FHIR (SMART on FHIR), MLLP, REST/gRPC/GraphQL, laboratory instrument integration.
@@ -59,6 +62,12 @@ Software engineering roles at Elsaco, InfoTip, Electrocontact, Transilvania Cons
 ## EDUCATION & CREDENTIALS
 
 **B.S. Computer Science** — Universitatea „Alexandru Ioan Cuza", Iași
+
+**AI Governance & Membership**
+
+- IAPP Professional Member (Nov 2026 – Present)
+- IAPP Artificial Intelligence Governance Professional (AIGP) — Exam Candidate (In Progress, BoK v2.1; self-directed preparation, exam not yet scheduled)
+
 **PMP** (PMI) · **Certified ScrumMaster** (Scrum Alliance) · **CUA — Certified Usability Analyst** (HFI) · **AWS Certified Solutions Architect – Associate** · **Six Sigma Green Belt** · **MCTS / Microsoft Specialist: C#** · **Software Architecture** — Carnegie Mellon University · CAPA Initiator/Evaluator & Investigator
 
 ---
