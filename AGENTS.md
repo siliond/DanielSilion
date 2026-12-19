@@ -22,24 +22,23 @@ Requirements and success criteria: [`GOAL.md`](GOAL.md).
 
 ## 2. Sanitization rules (public profile / resume / site files)
 
-Applies to `README.md`, `linkedin-updates.md`, `docs/llms.txt`, `docs/resume.json`, `docs/prompt.md`, `docs/index.html`, `docs/ask.html` (and any new public profile file).
+Applies to `README.md`, `linkedin-updates.md`, `docs/llms.txt`, `docs/resume.json`, `docs/prompt.md`, `docs/index.html`, `docs/ask.html`, `mcp/README.md`, `mcp/server.js` (and any new public profile file).
 
 **Never publish:**
 
 - iConnect client or state names (current or recent client engagements)
-- Internal repository names (e.g. `LWP.AISDLC`)
-- Internal environment or ticket/work-item names
+- Internal repository, environment, or ticket/work-item names
 - Token costs or other internal spend figures
-- Team-size phrasing such as `"13-person"`
+- Internal team-size figures
 - Anthropic / Claude mentions
 
-**Intentionally kept:** the five historical 2003–2012 STARLIMS state names (Vermont, Iowa, Tennessee, Maine, California) stay in the public repo, per Daniel's confirmation on Dec 19, 2026 (relayed by the Career bot). Do not remove them.
+**Intentionally kept:** the five historical 2003–2012 STARLIMS state names (Vermont, Iowa, Tennessee, Maine, California) stay in the public repo, per Daniel's confirmation on Dec 19, 2026. Do not remove them.
 
 **Credentials wording:** the IAPP AIGP credential must always be labeled **Exam Candidate / In Progress** (BoK v2.1). Never present it as an earned certification.
 
-**Source of truth for copy:** public resume/profile wording must match the Career bot's approved master resume and LinkedIn copy. Do not invent metrics or claims.
+**Source of truth for copy:** public resume/profile wording must match Daniel's approved master resume and LinkedIn copy. Do not invent metrics or claims.
 
-`node scripts/check.mjs` scans the public files above for the machine-checkable forbidden terms (`LWP.AISDLC`, `13-person`, `anthropic`, `claude`). Client/state names, env/ticket names, and token costs cannot be fully detected automatically — reviewers must check them by eye.
+`node scripts/check.mjs` scans the public files above for the machine-checkable forbidden terms (`anthropic`, `claude`) and generic credential/secret patterns. Client/state names, internal repository, environment, or ticket names, internal team-size figures, and token costs cannot be fully detected automatically — reviewers must check them by eye.
 
 ## 3. Local verification
 

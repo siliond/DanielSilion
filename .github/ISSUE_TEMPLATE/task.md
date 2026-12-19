@@ -20,6 +20,6 @@ labels: ["status: triage"]
 
 ## Sanitization
 
-- [ ] Public profile content stays free of iConnect client/state names, internal repo/environment/ticket names, token costs, "13-person", and Anthropic/Claude mentions
+- [ ] Public profile content stays free of iConnect client/state names, internal repo/environment/ticket names, internal team-size figures, token costs, and Anthropic/Claude mentions
 
 ## Notes

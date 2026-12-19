@@ -132,12 +132,16 @@ const rel = (p) => path.join(ROOT, p);
 
 // 4. Sanitization ----------------------------------------------------------
 {
-  const publicFiles = ['README.md', 'linkedin-updates.md', 'docs/llms.txt', 'docs/resume.json', 'docs/prompt.md', 'docs/index.html', 'docs/ask.html'];
+  const publicFiles = ['README.md', 'linkedin-updates.md', 'docs/llms.txt', 'docs/resume.json', 'docs/prompt.md', 'docs/index.html', 'docs/ask.html', 'mcp/README.md', 'mcp/server.js'];
   const forbidden = [
-    { label: 'LWP.AISDLC', re: /lwp\.aisdlc/i },
-    { label: '13-person', re: /13-person/i },
+    // Only non-sensitive, publicly known terms are hardcoded here; employer-specific
+    // terms are reviewed by eye (see AGENTS.md section 2).
     { label: 'anthropic', re: /anthropic/i },
     { label: 'claude', re: /claude/i },
+    { label: 'GitHub token', re: /\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}/ },
+    { label: 'GitHub fine-grained token', re: /\bgithub_pat_[A-Za-z0-9_]{20,}/ },
+    { label: 'API secret key', re: /\bsk-[A-Za-z0-9_-]{20,}/ },
+    { label: 'AWS access key id', re: /\bAKIA[0-9A-Z]{16}\b/ },
   ];
   const problems = [];
   let hits = 0;
@@ -149,7 +153,7 @@ const rel = (p) => path.join(ROOT, p);
       for (const f of forbidden) {
         if (f.re.test(line)) {
           hits++;
-          problems.push(`${file}:${idx + 1}: forbidden term "${f.label}": ${line.trim().slice(0, 140)}`);
+          problems.push(`${file}:${idx + 1}: forbidden term/pattern "${f.label}": ${line.trim().slice(0, 140)}`);
         }
       }
     });

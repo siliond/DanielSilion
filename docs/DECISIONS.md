@@ -20,6 +20,6 @@ Dated record of repository decisions. Newest entries at the bottom. Do not rewri
 
 ## 2026-12-19 — Sanitization policy for public profile content
 
-- **Decision:** Public profile/resume/site files never expose iConnect client or state names, internal repository names (e.g. `LWP.AISDLC`), internal environment/ticket names, token costs, `"13-person"`, or Anthropic/Claude mentions. AIGP is always labeled Exam Candidate / In Progress.
-- **Exception:** The five historical 2003–2012 STARLIMS state names (Vermont, Iowa, Tennessee, Maine, California) are intentionally kept, per Daniel's confirmation on Dec 19, 2026 (relayed by the Career bot).
+- **Decision:** Public profile/resume/site files never expose iConnect client or state names, internal repository, environment, or ticket names, internal team-size figures, token costs, or Anthropic/Claude mentions. AIGP is always labeled Exam Candidate / In Progress.
+- **Exception:** The five historical 2003–2012 STARLIMS state names (Vermont, Iowa, Tennessee, Maine, California) are intentionally kept, per Daniel's confirmation on Dec 19, 2026.
 - **Enforcement:** `scripts/check.mjs` scans for the machine-checkable terms; reviewers check the rest manually.
