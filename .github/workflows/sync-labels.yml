@@ -1,0 +1,80 @@
+name: Sync labels
+
+# Manual only. Creates missing labels and updates color/description of existing
+# labels from .github/labels.yml. Never deletes or renames labels.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  sync-labels:
+    name: sync-labels
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Create or update labels
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const text = fs.readFileSync('.github/labels.yml', 'utf8');
+
+            // Minimal parser for the flat list format used in .github/labels.yml.
+            const labels = [];
+            let current = null;
+            for (const raw of text.split(/\r?\n/)) {
+              const line = raw.replace(/\s+$/, '');
+              if (!line.trim() || line.trim().startsWith('#')) continue;
+              let m;
+              if ((m = line.match(/^-\s+name:\s*(.+)$/))) {
+                current = { name: unquote(m[1]) };
+                labels.push(current);
+              } else if (current && (m = line.match(/^\s+color:\s*(.+)$/))) {
+                current.color = unquote(m[1]).replace(/^#/, '');
+              } else if (current && (m = line.match(/^\s+description:\s*(.+)$/))) {
+                current.description = unquote(m[1]);
+              } else {
+                core.setFailed('Unrecognized line in .github/labels.yml: ' + line);
+                return;
+              }
+            }
+            function unquote(v) {
+              v = v.trim();
+              if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+                const q = v[0];
+                v = v.slice(1, -1);
+                if (q === '"') v = v.replace(/\\"/g, '"');
+                else v = v.replace(/''/g, "'");
+              }
+              return v;
+            }
+
+            const { owner, repo } = context.repo;
+            const existing = await github.paginate(github.rest.issues.listLabelsForRepo, { owner, repo, per_page: 100 });
+            const byName = new Map(existing.map((l) => [l.name.toLowerCase(), l]));
+
+            for (const label of labels) {
+              if (!label.name || !label.color) {
+                core.setFailed('Label entry missing name or color: ' + JSON.stringify(label));
+                return;
+              }
+              const found = byName.get(label.name.toLowerCase());
+              if (!found) {
+                await github.rest.issues.createLabel({ owner, repo, name: label.name, color: label.color, description: label.description || '' });
+                core.info('created: ' + label.name);
+              } else if (found.color.toLowerCase() !== label.color.toLowerCase() || (found.description || '') !== (label.description || '')) {
+                await github.rest.issues.updateLabel({ owner, repo, name: found.name, color: label.color, description: label.description || '' });
+                core.info('updated: ' + label.name);
+              } else {
+                core.info('unchanged: ' + label.name);
+              }
+            }
+            core.info('Done. Labels not listed in .github/labels.yml were left untouched (never deleted).');
