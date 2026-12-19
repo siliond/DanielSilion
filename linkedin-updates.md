@@ -9,19 +9,19 @@ Director of Software Engineering | AI-Native SDLC & Automated Verification | Com
 
 ## About
 
-Engineering leader who has operationalized an end-to-end AI-native SDLC inside a CLIA-, CAP-, and HIPAA-regulated software company. Twenty-plus years delivering commercial B2B healthcare and public-health platforms, FDA Class III medical-device software, HL7/FHIR interoperability, and enterprise SDLC platforms at Capital One. At iConnect Consulting, I report to the CEO, lead the software engineering organization, and built the company's AI-native engineering platform and automated verification harness—scaling end-to-end AI-native SDLC adoption to ~80% and up to 2× sprint velocity under risk-gated AI governance. Active IAPP Professional Member and AIGP Exam Candidate (In Progress, BoK v2.1).
+Engineering leader who has operationalized an end-to-end AI-native SDLC inside a CLIA-, CAP-, and HIPAA-regulated software company. Twenty-plus years delivering commercial B2B healthcare and public-health platforms, FDA Class III medical-device software, HL7/FHIR interoperability, and enterprise SDLC platforms at Capital One. At iConnect Consulting, I report to the CEO, lead the software engineering organization, and built the company's AI-native engineering platform and automated verification harness—scaling end-to-end AI-native SDLC adoption to ~80% and up to 2× sprint velocity in peak sprints under risk-gated AI governance. Active IAPP Professional Member and AIGP Exam Candidate (In Progress, BoK v2.1).
 
-Member of the leadership team reporting to the CEO, leading multi-disciplinary engineering teams (backend .NET/C#, React/TypeScript, Flutter mobile, UX/UI, and integration engineering, including engineering managers). Set R&D AI adoption goals and governance standards, deliver executive updates to leadership, and secured CEO approval for AI tooling and self-hosted LLM investment.
+Member of the leadership team reporting to the CEO, leading multi-disciplinary engineering teams (backend .NET/C#, React/TypeScript, Flutter mobile, UX/UI, and integration engineering), with engineering managers and the lead architect reporting to me. Set R&D AI adoption goals and governance standards; run the operating rhythm of executive updates and sprint-metrics reporting; led the move to weekly sprints; and secured CEO approval for AI tooling and self-hosted LLM investment.
 
-→ **AI-Native SDLC & Velocity:** Built an end-to-end AI-native SDLC with automated API/UI verification and review gates, scaling adoption to ~80% and up to 2× sprint velocity—culminating in unattended multi-repo agent delivery from spec to verified PRs.
+→ **AI-Native SDLC & Velocity:** Built an end-to-end AI-native SDLC (harness engineering) with automated API/UI verification and review gates, scaling adoption to ~80% and up to 2× sprint velocity in peak sprints—culminating in piloted unattended multi-repo agent delivery from spec to verified PRs.
 
-→ **Governed AI Operations:** Instituted risk-gated AI safety controls, deployed local-LLM error triage, and scaled AI-assisted client configuration delivery to >80% of recent releases.
+→ **Governed AI Operations:** Instituted risk-gated AI safety controls, deployed local-LLM error triage, and scaled AI-assisted client configuration delivery to >80% of recent customer-config commits.
 
-→ **Multi-Client B2B Delivery:** Direct engineering delivery across ~10 concurrent regulated B2B client portals (release candidate / customer acceptance), resolving 1,700+ client issues across 30+ accounts in 2026 and automating repeatable client migrations.
+→ **Multi-Client B2B Delivery:** Direct engineering delivery across ~10 concurrent regulated B2B client portals (release candidate / customer acceptance), leading the engineering organization in resolving 1,700+ client issues across 30+ accounts in 2026 and automating repeatable client migrations.
 
 → **Platform Modernization:** Upgraded the core platform to .NET 10 LTS, unified product generations on a single Extension Service, nearly tripled concurrent user capacity, and oversaw modernization of ~100 report templates with automated PDF verification.
 
-Before this: enterprise SDLC platforms at Capital One (AWS, thousands of developers), 18 years at Abbott/STARLIMS spanning Class III implantable-device software (FDA), healthcare informatics, and public-health LIMS for CDC programs.
+Before this: directly managed a team of about 12 people on Developer Navigator, Capital One's internal software factory (a standardized, automated SDLC platform on AWS), 18 years at Abbott/STARLIMS spanning Class III implantable-device software (FDA), healthcare informatics, and public-health LIMS for CDC programs.
 
 AI Governance & Membership:
 → IAPP Professional Member (Nov 2026 – Present)
@@ -35,11 +35,11 @@ I write about what actually happens when a regulated engineering org goes AI-fir
 
 **Director of Software Engineering** · Oct 2023 – Present · McKinney, TX
 
-Member of the leadership team reporting to the CEO, leading multi-disciplinary engineering teams (backend .NET/C#, React/TypeScript, Flutter mobile, UX/UI, and integration engineering, including engineering managers). Set R&D AI adoption goals and governance standards, deliver executive updates to leadership, and secured CEO approval for AI tooling and self-hosted LLM investment.
+Member of the leadership team reporting to the CEO, leading multi-disciplinary engineering teams (backend .NET/C#, React/TypeScript, Flutter mobile, UX/UI, and integration engineering), with engineering managers and the lead architect reporting to me. Set R&D AI adoption goals and governance standards; run the operating rhythm of executive updates and sprint-metrics reporting; led the move to weekly sprints; and secured CEO approval for AI tooling and self-hosted LLM investment.
 
-• **AI-Native SDLC & Velocity:** Built an end-to-end AI-native SDLC with automated API/UI verification and review gates, scaling adoption to ~80% and up to 2× sprint velocity—culminating in unattended multi-repo agent delivery from spec to verified PRs.
-• **Governed AI Operations:** Instituted risk-gated AI safety controls, deployed local-LLM error triage, and scaled AI-assisted client configuration delivery to >80% of recent releases.
-• **Multi-Client B2B Delivery:** Direct engineering delivery across ~10 concurrent regulated B2B client portals (release candidate / customer acceptance), resolving 1,700+ client issues across 30+ accounts in 2026 and automating repeatable client migrations.
+• **AI-Native SDLC & Velocity:** Built an end-to-end AI-native SDLC (harness engineering) with automated API/UI verification and review gates, scaling adoption to ~80% and up to 2× sprint velocity in peak sprints—culminating in piloted unattended multi-repo agent delivery from spec to verified PRs.
+• **Governed AI Operations:** Instituted risk-gated AI safety controls, deployed local-LLM error triage, and scaled AI-assisted client configuration delivery to >80% of recent customer-config commits.
+• **Multi-Client B2B Delivery:** Direct engineering delivery across ~10 concurrent regulated B2B client portals (release candidate / customer acceptance), leading the engineering organization in resolving 1,700+ client issues across 30+ accounts in 2026 and automating repeatable client migrations.
 • **Platform Modernization:** Upgraded the core platform to .NET 10 LTS, unified product generations on a single Extension Service, nearly tripled concurrent user capacity, and oversaw modernization of ~100 report templates with automated PDF verification.
 
 ## Licenses & Certifications / Memberships
@@ -47,7 +47,7 @@ Member of the leadership team reporting to the CEO, leading multi-disciplinary e
 • IAPP Professional Member (Nov 2026 – Present)
 • IAPP Artificial Intelligence Governance Professional (AIGP) — Exam Candidate (In Progress, BoK v2.1; self-directed preparation, exam not yet scheduled) — list under Licenses & Certifications only as "Exam Candidate (In Progress)", never as an earned certification.
 
-Skills to tag: Artificial Intelligence (AI) · LLMs · Agentic Systems · AI-Native SDLC · Automated Verification · Model Context Protocol (MCP) · AI Governance · Generative AI · Engineering Management · HL7 · FHIR · Healthcare IT · LIMS · .NET · React · Azure DevOps
+Skills to tag: Artificial Intelligence (AI) · LLMs · Agentic Systems · AI-Native SDLC · Harness Engineering · Software Factory · Automated Verification · Model Context Protocol (MCP) · AI Governance · Generative AI · Engineering Management · HL7 · FHIR · Healthcare IT · LIMS · .NET · React · Azure DevOps
 
 ## Settings checklist (5 minutes, big retrieval impact)
 

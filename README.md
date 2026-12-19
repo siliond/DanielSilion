@@ -6,33 +6,33 @@ McKinney, TX | (954) 424-1593 | [theDanielSilion@gmail.com](mailto:theDanielSili
 
 ## DIRECTOR OF SOFTWARE ENGINEERING — AI-NATIVE SDLC & AUTOMATED VERIFICATION
 
-Engineering leader who has operationalized an end-to-end AI-native SDLC inside a CLIA-, CAP-, and HIPAA-regulated software company. Twenty-plus years delivering commercial B2B healthcare and public-health platforms, FDA Class III medical-device software, HL7/FHIR interoperability, and enterprise SDLC platforms at Capital One. At iConnect Consulting, I report to the CEO, lead the software engineering organization, and built the company's AI-native engineering platform and automated verification harness—scaling end-to-end AI-native SDLC adoption to ~80% and up to 2× sprint velocity under risk-gated AI governance. Active IAPP Professional Member and AIGP Exam Candidate (In Progress, BoK v2.1).
+Engineering leader who has operationalized an end-to-end AI-native SDLC inside a CLIA-, CAP-, and HIPAA-regulated software company. Twenty-plus years delivering commercial B2B healthcare and public-health platforms, FDA Class III medical-device software, HL7/FHIR interoperability, and enterprise SDLC platforms at Capital One. At iConnect Consulting, I report to the CEO, lead the software engineering organization, and built the company's AI-native engineering platform and automated verification harness—scaling end-to-end AI-native SDLC adoption to ~80% and up to 2× sprint velocity in peak sprints under risk-gated AI governance. Active IAPP Professional Member and AIGP Exam Candidate (In Progress, BoK v2.1).
 
 PMP, CSM, CUA, AWS-certified architect.
 
 ## SIGNATURE WORK — AI-NATIVE SDLC AT iCONNECT CONSULTING
 
-- **AI-Native SDLC & Velocity:** Built an end-to-end AI-native SDLC with automated API/UI verification and review gates, scaling adoption to ~80% and up to 2× sprint velocity—culminating in unattended multi-repo agent delivery from spec to verified PRs.
-- **Governed AI Operations:** Instituted risk-gated AI safety controls, deployed local-LLM error triage, and scaled AI-assisted client configuration delivery to >80% of recent releases.
-- **Multi-Client B2B Delivery:** Direct engineering delivery across ~10 concurrent regulated B2B client portals (release candidate / customer acceptance), resolving 1,700+ client issues across 30+ accounts in 2026 and automating repeatable client migrations.
+- **AI-Native SDLC & Velocity:** Built an end-to-end AI-native SDLC (harness engineering) with automated API/UI verification and review gates, scaling adoption to ~80% and up to 2× sprint velocity in peak sprints—culminating in piloted unattended multi-repo agent delivery from spec to verified PRs.
+- **Governed AI Operations:** Instituted risk-gated AI safety controls, deployed local-LLM error triage, and scaled AI-assisted client configuration delivery to >80% of recent customer-config commits.
+- **Multi-Client B2B Delivery:** Direct engineering delivery across ~10 concurrent regulated B2B client portals (release candidate / customer acceptance), leading the engineering organization in resolving 1,700+ client issues across 30+ accounts in 2026 and automating repeatable client migrations.
 - **Platform Modernization:** Upgraded the core platform to .NET 10 LTS, unified product generations on a single Extension Service, nearly tripled concurrent user capacity, and oversaw modernization of ~100 report templates with automated PDF verification.
 
 ## PROFESSIONAL EXPERIENCE
 
 ### iConnect Consulting — Director of Software Engineering | 10/2023 – Present (McKinney, TX)
 
-Member of the leadership team reporting to the CEO, leading multi-disciplinary engineering teams (backend .NET/C#, React/TypeScript, Flutter mobile, UX/UI, and integration engineering, including engineering managers). Set R&D AI adoption goals and governance standards, deliver executive updates to leadership, and secured CEO approval for AI tooling and self-hosted LLM investment.
+Member of the leadership team reporting to the CEO, leading multi-disciplinary engineering teams (backend .NET/C#, React/TypeScript, Flutter mobile, UX/UI, and integration engineering), with engineering managers and the lead architect reporting to me. Set R&D AI adoption goals and governance standards; run the operating rhythm of executive updates and sprint-metrics reporting; led the move to weekly sprints; and secured CEO approval for AI tooling and self-hosted LLM investment.
 
-- **AI-Native SDLC & Velocity:** Built an end-to-end AI-native SDLC with automated API/UI verification and review gates, scaling adoption to ~80% and up to 2× sprint velocity—culminating in unattended multi-repo agent delivery from spec to verified PRs.
-- **Governed AI Operations:** Instituted risk-gated AI safety controls, deployed local-LLM error triage, and scaled AI-assisted client configuration delivery to >80% of recent releases.
-- **Multi-Client B2B Delivery:** Direct engineering delivery across ~10 concurrent regulated B2B client portals (release candidate / customer acceptance), resolving 1,700+ client issues across 30+ accounts in 2026 and automating repeatable client migrations.
+- **AI-Native SDLC & Velocity:** Built an end-to-end AI-native SDLC (harness engineering) with automated API/UI verification and review gates, scaling adoption to ~80% and up to 2× sprint velocity in peak sprints—culminating in piloted unattended multi-repo agent delivery from spec to verified PRs.
+- **Governed AI Operations:** Instituted risk-gated AI safety controls, deployed local-LLM error triage, and scaled AI-assisted client configuration delivery to >80% of recent customer-config commits.
+- **Multi-Client B2B Delivery:** Direct engineering delivery across ~10 concurrent regulated B2B client portals (release candidate / customer acceptance), leading the engineering organization in resolving 1,700+ client issues across 30+ accounts in 2026 and automating repeatable client migrations.
 - **Platform Modernization:** Upgraded the core platform to .NET 10 LTS, unified product generations on a single Extension Service, nearly tripled concurrent user capacity, and oversaw modernization of ~100 report templates with automated PDF verification.
 
 Healthcare LIMS platform for public-health and clinical laboratories; interoperability across HL7 v2 / FHIR, LIMS↔EHR integrations, and laboratory instrument and state-reporting pipelines.
 
 ### Capital One — Senior Software Engineering Manager | 05/2022 – 10/2023 (Plano, TX)
 
-Managed teams on Developer Navigator — Capital One's standardized, automated SDLC platform for thousands of internal developers.
+Directly managed a team of about 12 people on Developer Navigator, Capital One's internal software factory: a standardized, automated SDLC platform for internal developers.
 
 - Delivered managed CI/CD pipelines to AWS (ECS/Fargate, Lambda, EventBridge) with full orchestration: GitHub Enterprise, Jenkins, Terraform, Artifactory, distributed tracing (New Relic), logging (Splunk), alerting (PagerDuty).
 - AWS at enterprise scale: EC2, S3, RDS, VPC, Route53, ELB, IAM, CloudFront, CloudFormation, CloudWatch, SQS/SNS.
@@ -53,7 +53,7 @@ Software engineering roles at Elsaco, InfoTip, Electrocontact, Transilvania Cons
 
 ## TECHNICAL ENVIRONMENT
 
-**AI engineering:** AI-native SDLC, agentic orchestration, automated API/UI verification, MCP servers (author & operator), prompt/skill systems, LLM evaluation and governance, self-hosted LLMs (Ollama, Qwen), RAG, GitHub Copilot; AI SDLC design.
+**AI engineering:** AI-native SDLC, harness engineering, software factory, agentic orchestration, automated API/UI verification, MCP servers (author & operator), prompt/skill systems, LLM evaluation and governance, self-hosted LLMs (Ollama, Qwen), RAG, GitHub Copilot; AI SDLC design.
 **Platforms & languages:** .NET 10 / C# 14, TypeScript/React, Python, Flutter/Dart, Node.js; MongoDB, SQL Server, Oracle.
 **Cloud & delivery:** AWS (certified), Azure, Docker, Terraform, Azure DevOps, GitHub, Jenkins; CI/CD at enterprise scale.
 **Healthcare interoperability:** HL7 v2, FHIR (SMART on FHIR), MLLP, REST/gRPC/GraphQL, laboratory instrument integration.
