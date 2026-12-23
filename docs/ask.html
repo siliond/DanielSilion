@@ -108,7 +108,7 @@ footer{display:flex;justify-content:flex-end;margin-top:24px}
     <details>
       <summary>How this works &amp; source</summary>
       <p>Your question opens in the AI you choose, with instructions to answer only from Daniel's public profile: <a href="./llms.txt">llms.txt</a>. Last updated: <span id="updated"></span>.</p>
-      <p>For Gemini and long job descriptions, the prompt and profile are copied to your clipboard so you can paste them in.</p>
+      <p>For Gemini, Perplexity, and long job descriptions, the prompt and profile are copied to your clipboard so you can paste them in.</p>
     </details>
   </main>
 
@@ -129,7 +129,7 @@ const MAX_ENCODED = 1500;
 
 const PROVIDERS = {
   chatgpt:    { name: 'ChatGPT',    base: 'https://chatgpt.com/',           link: q => `https://chatgpt.com/?hints=search&q=${q}` },
-  perplexity: { name: 'Perplexity', base: 'https://www.perplexity.ai/',     link: q => `https://www.perplexity.ai/search?q=${q}` },
+  perplexity: { name: 'Perplexity', base: 'https://www.perplexity.ai/',     link: null },
   grok:       { name: 'Grok',       base: 'https://grok.com/',              link: q => `https://grok.com/?q=${q}` },
   gemini:     { name: 'Gemini',     base: 'https://gemini.google.com/app',  link: null }
 };
