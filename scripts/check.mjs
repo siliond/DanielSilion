@@ -102,6 +102,20 @@ const rel = (p) => path.join(ROOT, p);
   record(`${file} stdio smoke test (initialize + tools/list)`, smoke.ok, smoke.details);
 }
 
+// 2b. MCP test suite (offline; shared core, Worker fetch handler, stdio) -----
+{
+  const file = 'mcp/test.mjs';
+  if (fs.existsSync(rel(file))) {
+    const run = spawnSync(process.execPath, [rel(file)], { encoding: 'utf8', timeout: 60000 });
+    const out = ((run.stdout || '') + (run.stderr || '')).trim().split(/\r?\n/);
+    const summary = out.filter((l) => /tests passed$/.test(l)).pop() || '';
+    const ok = run.status === 0;
+    record(`${file} (${summary || 'no summary'})`, ok, ok ? [] : out.filter((l) => /FAIL|^\s/.test(l)).slice(0, 20));
+  } else {
+    record(`${file} exists`, false, ['file not found']);
+  }
+}
+
 // 3. Relative Markdown links -----------------------------------------------
 {
   const docs = ['README.md', 'AGENTS.md', 'GOAL.md', 'HOSTING.md', 'docs/DECISIONS.md'];
