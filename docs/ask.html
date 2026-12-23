@@ -120,7 +120,10 @@ footer{display:flex;justify-content:flex-end;margin-top:24px}
 
 <script>
 // Keep in step with "Last updated" in llms.txt and the prompts in prompt.md.
-const DATA_VERSION = "2026-12-23";
+// Cache-busting query value; may carry a suffix (e.g. -v2). The date shown and verified is PROFILE_DATE.
+const DATA_VERSION = "2026-12-23-v2";
+const PROFILE_DATE = "2026-12-23";
+const FALLBACK_URL = "https://raw.githubusercontent.com/siliond/DanielSilion/main/docs/llms.txt";
 const PROFILE_URL = `https://siliond.github.io/DanielSilion/llms.txt?v=${DATA_VERSION}`;
 const MAX_ENCODED = 1500;
 
@@ -139,7 +142,7 @@ let liveProfileText = '';
 // Loaded ahead of time: a click handler that awaits a fetch loses the user gesture,
 // and iOS Safari then blocks window.open() and clipboard writes.
 document.addEventListener('DOMContentLoaded', () => {
-  $('updated').textContent = DATA_VERSION;
+  $('updated').textContent = PROFILE_DATE;
   fetch(`./llms.txt?v=${DATA_VERSION}`)
     .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(text => {
@@ -155,8 +158,8 @@ const isRole = text => /http/i.test(text) || text.length > 120;
 function linkPrompt(text, role){
   const instruction = role
     ? "Evaluate Daniel Silion's fit for the role below using only verified facts from that file. Be candid on both strengths and real gaps, and suggest 3 sharp interview questions:"
-    : `Verify the header says "Last updated: ${DATA_VERSION}" (if you cannot fetch it live, say so). Answer concisely using only verified facts from that file:`;
-  return `Fetch live (no cached snippets): ${PROFILE_URL}\n${instruction}\n\n${text}`;
+    : `Verify the header says "Last updated: ${PROFILE_DATE}" (if you cannot fetch it live, say so). Answer concisely using only verified facts from that file:`;
+  return `Fetch live (no cached snippets): ${PROFILE_URL} (if that URL fails to fetch, use ${FALLBACK_URL})\n${instruction}\n\n${text}`;
 }
 
 function inlinedPrompt(text, role){
