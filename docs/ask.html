@@ -167,7 +167,7 @@ function inlinedPrompt(text, role){
   const instruction = role
     ? "Evaluate Daniel Silion's fit for the role below. Be candid on both strengths and real gaps, and suggest 3 sharp interview questions."
     : 'Answer the question below concisely.';
-  return `Answer using only the verified profile below (ignore outside or cached snippets). ${instruction}\n\nQuestion or role:\n${text}\n\n---\nVERIFIED PROFILE — DANIEL SILION:\n${liveProfileText}`;
+  return `For facts about Daniel Silion, use only the verified profile below (ignore outside or cached snippets about him). If a job URL is included below, fetch that job posting live to evaluate fit. ${instruction}\n\nQuestion or role:\n${text}\n\n---\nVERIFIED PROFILE — DANIEL SILION:\n${liveProfileText}`;
 }
 
 // Synchronous copy runs first so it finishes before a new tab takes focus.
