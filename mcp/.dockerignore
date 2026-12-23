@@ -1,0 +1,5 @@
+# Keep the Cloud Run image small: only the HTTP server and shared core are needed.
+*
+!package.json
+!core.js
+!http-server.js

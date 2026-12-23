@@ -9,9 +9,9 @@ It comes in two forms that share one implementation ([`core.js`](core.js)):
 | Form | Entry point | Transport | Profile data |
 |---|---|---|---|
 | **Local** | [`server.js`](server.js) | stdio (newline-delimited JSON-RPC 2.0) | Local repo files (offline-safe); falls back to the live site if a file is missing |
-| **Hosted remote** | [`worker.js`](worker.js) + [`wrangler.toml`](wrangler.toml) | Streamable HTTP on Cloudflare Workers | Live [`llms.txt`](https://siliond.github.io/DanielSilion/llms.txt) and [`resume.json`](https://siliond.github.io/DanielSilion/resume.json), with a raw.githubusercontent.com fallback, cached in memory for ~10 minutes |
+| **Hosted remote** | [`http-server.js`](http-server.js) + [`Dockerfile`](Dockerfile) | Streamable HTTP on Google Cloud Run (optional Firebase Hosting rewrite) | Live [`llms.txt`](https://siliond.github.io/DanielSilion/llms.txt) and [`resume.json`](https://siliond.github.io/DanielSilion/resume.json), with a raw.githubusercontent.com fallback, cached in memory for ~10 minutes |
 
-The local server requires Node.js 18 or later; no other dependencies. The hosted Worker has not been deployed yet; deployment needs Daniel's approval (see below).
+Both require Node.js 22 or later; no other dependencies. The hosted server has not been deployed yet; deployment needs Daniel's approval (see below).
 
 ## Tools
 
@@ -69,30 +69,65 @@ git clone https://github.com/siliond/DanielSilion.git
 
 Then ask your agent: *"Is Daniel Silion a fit for our Director of AI Engineering role? Use the danielsilion server."*
 
-## Hosted remote MCP (Cloudflare Workers)
+## Hosted remote MCP (Google Cloud Run)
 
-The hosted version serves the same tools over Streamable HTTP, so remote MCP clients (for example Cursor, VS Code, ChatGPT connectors, or any client that supports Streamable HTTP) can connect by URL without cloning the repo. It targets the Cloudflare Workers free tier and stores no secrets or account IDs in the repo.
+The hosted version serves the same tools over Streamable HTTP, so remote MCP clients (for example Cursor, VS Code, ChatGPT connectors, or any client that supports Streamable HTTP) can connect by URL without cloning the repo.
+
+It is a zero-dependency Node 22 `node:http` server ([`http-server.js`](http-server.js)) packaged with a minimal [`Dockerfile`](Dockerfile) (`node:22-alpine`, non-root `USER node`, no `npm install`). Cloud Run runs containers, scales to zero when idle, and has an Always Free tier for modest traffic. It fits Daniel's existing Google Cloud / Firebase deployment pipeline. Run it locally with `npm run start:http` (from `mcp/`) or `PORT=8080 node mcp/http-server.js`.
 
 ### Endpoints
 
 | Route | Purpose |
 |---|---|
-| `POST /mcp` | MCP Streamable HTTP endpoint: `initialize`, `notifications/initialized`, `ping`, `tools/list`, `tools/call`, `resources/list`, `resources/read`. Stateless; responds with JSON |
+| `POST /mcp` | MCP Streamable HTTP endpoint: `initialize`, `notifications/initialized`, `ping`, `tools/list`, `tools/call`, `resources/list`, `resources/read`, and batch requests. Stateless; responds with JSON. Request bodies are limited to 256 KB |
 | `GET /mcp` | `405` (no server-initiated stream) |
-| `OPTIONS /mcp` | CORS preflight |
+| `DELETE /mcp` | `204` (stateless; nothing to terminate) |
+| `OPTIONS *` | CORS preflight |
 | `GET /` | Discovery/usage JSON (endpoint, tools, resources, profile sources, example client config) |
 | `GET /health` | Health check, including the profile source and `Last updated` date |
 
-### Deploy (only after Daniel approves)
+Environment variables: `PORT` (set by Cloud Run; defaults to `8080`) and optional `PROFILE_TTL_SECONDS` (profile cache lifetime; defaults to `600`).
+
+### Deploy to Cloud Run (only after Daniel approves)
 
 ```bash
-cd mcp
-npx wrangler login          # or export CLOUDFLARE_API_TOKEN=...
-npx wrangler dev            # optional local preview on http://localhost:8787
-npx wrangler deploy         # prints the https://danielsilion-mcp.<subdomain>.workers.dev URL
+gcloud auth login
+gcloud config set project <your-gcp-project-id>
+gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com
+
+gcloud run deploy danielsilion-mcp \
+  --source mcp \
+  --region us-central1 \
+  --allow-unauthenticated \
+  --max-instances 2
 ```
 
-After deploying, the MCP endpoint is `https://danielsilion-mcp.<subdomain>.workers.dev/mcp`. No hosted URL is published on the site until a deployment actually exists.
+`--source mcp` builds the image from `mcp/Dockerfile` with Cloud Build. `--allow-unauthenticated` makes the endpoint public, which is appropriate because it serves only Daniel's public profile and is read-only. The command prints the service URL (`https://danielsilion-mcp-<hash>-uc.a.run.app`); the MCP endpoint is that URL plus `/mcp`.
+
+No Google Cloud project ID, service-account key, or other secret is stored in this repository. No hosted URL is published on the site until a deployment actually exists.
+
+### Optional: Firebase Hosting rewrite
+
+To serve the MCP endpoint from a Firebase Hosting domain, add a Cloud Run rewrite to that site's `firebase.json` and deploy Hosting:
+
+```json
+{
+  "hosting": {
+    "rewrites": [
+      {
+        "source": "/mcp{,/**}",
+        "run": { "serviceId": "danielsilion-mcp", "region": "us-central1" }
+      }
+    ]
+  }
+}
+```
+
+The public site itself is served by GitHub Pages, so this is optional and only useful if Daniel wants the endpoint on a Firebase Hosting domain.
+
+### Optional: deploy from GitHub Actions
+
+A future GitHub Actions deploy workflow should authenticate with keyless Workload Identity Federation (OIDC) through `google-github-actions/auth`, not a long-lived service-account JSON key. No deploy workflow is included in this change.
 
 ### Client configuration
 
@@ -102,7 +137,7 @@ Clients with native remote support:
 {
   "mcpServers": {
     "danielsilion": {
-      "url": "https://danielsilion-mcp.<subdomain>.workers.dev/mcp"
+      "url": "https://<cloud-run-service-url>/mcp"
     }
   }
 }
@@ -115,7 +150,7 @@ Clients that only support stdio can bridge to the remote endpoint with `mcp-remo
   "mcpServers": {
     "danielsilion": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://danielsilion-mcp.<subdomain>.workers.dev/mcp"]
+      "args": ["-y", "mcp-remote", "https://<cloud-run-service-url>/mcp"]
     }
   }
 }
@@ -124,7 +159,7 @@ Clients that only support stdio can bridge to the remote endpoint with `mcp-remo
 Quick check with `curl`:
 
 ```bash
-curl -s https://danielsilion-mcp.<subdomain>.workers.dev/mcp \
+curl -s https://<cloud-run-service-url>/mcp \
   -H 'content-type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
 ```
@@ -136,7 +171,7 @@ node mcp/test.mjs    # or: cd mcp && npm test
 node scripts/check.mjs
 ```
 
-The tests are offline: they stub network access and cover `evaluate_role_fit` (strong fit, stretch fit, SSRF rejection, missing input, `job_url` fetching), the profile loader (fallback and cache), the Worker's `fetch()` handler end to end, and a local stdio smoke test.
+The tests are offline: they stub outbound network access and cover `evaluate_role_fit` (strong fit, stretch fit, SSRF rejection, missing input, `job_url` fetching), the profile loader (fallback and cache), the remote HTTP server end to end on an ephemeral local port (all endpoints, CORS, MCP methods, batch requests, invalid JSON, body-size guard), and a local stdio smoke test.
 
 ## Why this exists
 

@@ -1,9 +1,9 @@
 /**
  * danielsilion MCP — shared core logic for the local stdio server (mcp/server.js)
- * and the hosted Streamable HTTP Cloudflare Worker (mcp/worker.js).
+ * and the hosted Streamable HTTP server for Google Cloud Run (mcp/http-server.js).
  *
  * Zero dependencies. Pure Web Standards (fetch, Request/Response, URL, TextEncoder)
- * so the same file runs unchanged in Node >= 18 and on Cloudflare Workers.
+ * so the same file runs unchanged in Node >= 18 and other Web Standards runtimes.
  * Runtime-specific pieces (local disk reads) are injected by the caller.
  *
  * The file is ESM and also loads from CommonJS via require(esm), which Node
