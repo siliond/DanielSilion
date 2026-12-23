@@ -102,7 +102,7 @@ const rel = (p) => path.join(ROOT, p);
   record(`${file} stdio smoke test (initialize + tools/list)`, smoke.ok, smoke.details);
 }
 
-// 2b. MCP test suite (offline; shared core, Worker fetch handler, stdio) -----
+// 2b. MCP test suite (offline; shared core, remote HTTP server, stdio) -----
 {
   const file = 'mcp/test.mjs';
   if (fs.existsSync(rel(file))) {
@@ -146,7 +146,7 @@ const rel = (p) => path.join(ROOT, p);
 
 // 4. Sanitization ----------------------------------------------------------
 {
-  const publicFiles = ['README.md', 'linkedin-updates.md', 'docs/llms.txt', 'docs/resume.json', 'docs/prompt.md', 'docs/index.html', 'docs/ask.html', 'mcp/README.md', 'mcp/server.js', 'mcp/core.js', 'mcp/worker.js', 'mcp/wrangler.toml', 'mcp/test.mjs'];
+  const publicFiles = ['README.md', 'linkedin-updates.md', 'docs/llms.txt', 'docs/resume.json', 'docs/prompt.md', 'docs/index.html', 'docs/ask.html', 'mcp/README.md', 'mcp/server.js', 'mcp/core.js', 'mcp/http-server.js', 'mcp/Dockerfile', 'mcp/.dockerignore', 'mcp/package.json', 'mcp/test.mjs'];
   const forbidden = [
     // Only non-sensitive, publicly known terms are hardcoded here; employer-specific
     // terms are reviewed by eye (see AGENTS.md section 2).

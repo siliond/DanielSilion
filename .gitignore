@@ -5,6 +5,4 @@
 resume/archive/
 resume/output/
 
-# Cloudflare Workers local state (mcp/wrangler.toml)
-.wrangler/
 node_modules/

@@ -29,3 +29,9 @@ Dated record of repository decisions. Newest entries at the bottom. Do not rewri
 - **Decision:** Add a Streamable HTTP MCP endpoint (`mcp/worker.js`, `mcp/wrangler.toml`) for the Workers free tier, sharing all tool logic with the local stdio server through `mcp/core.js`. The hosted server reads live `llms.txt` / `resume.json` from GitHub Pages with a raw.githubusercontent.com fallback and a ~10-minute in-memory cache; the stdio server keeps reading local repo files first. Both expose the new `evaluate_role_fit` tool.
 - **Consequence:** Nothing is deployed and no hosted URL is published until Daniel approves deployment. `mcp/package.json` marks `mcp/` as ESM.
 - **Status:** Proposed in the remote MCP upgrade PR.
+
+## 2026-12-23 — Remote MCP deploy target changed to Google Cloud Run (not deployed)
+
+- **Decision:** Daniel chose to skip the Cloudflare Workers target from the previous entry and use his existing Google Cloud / Firebase pipeline instead. The hosted Streamable HTTP endpoint is now `mcp/http-server.js`, a zero-dependency Node 22 `node:http` server packaged by `mcp/Dockerfile` (`node:22-alpine`, non-root) for Google Cloud Run, which scales to zero and has an Always Free tier. Firebase Hosting can optionally front it with a `run` rewrite. Cloud Run is preferred over Firebase Functions because it runs the plain HTTP server unchanged in a standard container, with no Functions framework or runtime dependency. The Cloudflare-specific files were removed. `mcp/core.js`, the local stdio server, and `evaluate_role_fit` are unchanged in behavior.
+- **Consequence:** Nothing is deployed and no hosted URL is published until Daniel approves deployment. The repository stores no Google Cloud project ID or credentials; a future GitHub Actions deploy should use keyless Workload Identity Federation (OIDC).
+- **Status:** Proposed in the Google Cloud / Firebase remote MCP PR.

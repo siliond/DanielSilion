@@ -4,7 +4,7 @@
  *
  * Zero dependencies: plain Node (>=18) speaking MCP over stdio (newline-delimited
  * JSON-RPC 2.0). All tool logic lives in the shared ./core.js, which is also used by
- * the hosted Streamable HTTP Cloudflare Worker (./worker.js).
+ * the hosted Streamable HTTP server for Google Cloud Run (./http-server.js).
  *
  * Facts are read from the repo's canonical local sources (offline-safe):
  *   ../README.md        — full resume (Markdown)

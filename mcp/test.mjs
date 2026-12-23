@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Offline tests for the danielsilion MCP server (shared core, Cloudflare Worker, local stdio).
+ * Offline tests for the danielsilion MCP server (shared core, remote Streamable HTTP server, local stdio).
  *
  *   node mcp/test.mjs      (or: cd mcp && npm test)
  *
@@ -9,6 +9,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import http from 'node:http';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -41,7 +42,6 @@ globalThis.fetch = async (input, init = {}) => {
 };
 
 const core = await import('./core.js');
-const worker = (await import('./worker.js')).default;
 
 // --- tiny test runner -------------------------------------------------------
 let passed = 0; const failures = [];
@@ -176,44 +176,68 @@ await test('profile loader: Pages first, raw.githubusercontent fallback, TTL cac
   } finally { profileDown = { pages: false, raw: false }; }
 });
 
-// --- Worker -----------------------------------------------------------------
-const BASE = 'https://danielsilion-mcp.example.workers.dev';
+// --- Remote Streamable HTTP server (mcp/http-server.js, Cloud Run target) ------
+const { createMcpHttpServer, MAX_BODY_BYTES } = await import('./http-server.js');
+const httpServer = createMcpHttpServer();
+await new Promise((resolve) => httpServer.listen(0, '127.0.0.1', resolve));
+const BASE = 'http://127.0.0.1:' + httpServer.address().port;
+
+// Uses node:http directly because global fetch is stubbed for outbound profile/job requests.
+function request(method, pathname, { body, headers = {} } = {}) {
+  return new Promise((resolve, reject) => {
+    const data = body === undefined ? null : (typeof body === 'string' ? body : JSON.stringify(body));
+    const req = http.request(BASE + pathname, {
+      method,
+      headers: { ...(data !== null ? { 'content-type': 'application/json', 'content-length': Buffer.byteLength(data) } : {}), accept: 'application/json, text/event-stream', ...headers }
+    }, (res) => {
+      const chunks = [];
+      res.on('data', (c) => chunks.push(c));
+      res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, text: Buffer.concat(chunks).toString('utf8') }));
+    });
+    req.on('error', reject);
+    if (data !== null) req.write(data);
+    req.end();
+  });
+}
 async function rpc(body, headers = {}) {
-  const res = await worker.fetch(new Request(BASE + '/mcp', {
-    method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', ...headers },
-    body: typeof body === 'string' ? body : JSON.stringify(body)
-  }));
-  const text = await res.text();
-  return { res, body: text ? JSON.parse(text) : null };
+  const res = await request('POST', '/mcp', { body, headers });
+  return { res, body: res.text ? JSON.parse(res.text) : null };
 }
 
-await test('worker: GET / discovery and GET /health', async () => {
-  let res = await worker.fetch(new Request(BASE + '/'));
+await test('http: GET / discovery and GET /health', async () => {
+  let res = await request('GET', '/');
   eq(res.status, 200);
-  eq(res.headers.get('access-control-allow-origin'), '*');
-  let b = await res.json();
+  eq(res.headers['access-control-allow-origin'], '*');
+  let b = JSON.parse(res.text);
   eq(b.endpoint, BASE + '/mcp');
   assert(b.tools.some((t) => t.name === 'evaluate_role_fit'), 'discovery lists evaluate_role_fit');
-  res = await worker.fetch(new Request(BASE + '/health'));
+  res = await request('GET', '/', { headers: { 'x-forwarded-proto': 'https', 'x-forwarded-host': 'mcp.example.com' } });
+  eq(JSON.parse(res.text).endpoint, 'https://mcp.example.com/mcp', 'discovery honors forwarded host/proto');
+  res = await request('GET', '/health');
   eq(res.status, 200);
-  b = await res.json();
+  b = JSON.parse(res.text);
   eq(b.status, 'ok');
-  res = await worker.fetch(new Request(BASE + '/nope'));
+  assert(b.profile.last_updated && b.profile.llms_source, 'health reports profile source and Last updated');
+  res = await request('GET', '/nope');
   eq(res.status, 404);
 });
 
-await test('worker: OPTIONS /mcp CORS preflight, GET /mcp 405', async () => {
-  let res = await worker.fetch(new Request(BASE + '/mcp', { method: 'OPTIONS', headers: { origin: 'https://example.com', 'access-control-request-method': 'POST' } }));
+await test('http: OPTIONS /mcp CORS preflight, GET /mcp 405, DELETE /mcp 204', async () => {
+  let res = await request('OPTIONS', '/mcp', { headers: { origin: 'https://example.com', 'access-control-request-method': 'POST' } });
   eq(res.status, 204);
-  assert(/POST/.test(res.headers.get('access-control-allow-methods')), 'CORS allows POST');
-  assert(/mcp-protocol-version/i.test(res.headers.get('access-control-allow-headers')), 'CORS allows MCP-Protocol-Version');
-  res = await worker.fetch(new Request(BASE + '/mcp'));
+  assert(/POST/.test(res.headers['access-control-allow-methods']), 'CORS allows POST');
+  assert(/mcp-protocol-version/i.test(res.headers['access-control-allow-headers']), 'CORS allows MCP-Protocol-Version');
+  res = await request('GET', '/mcp');
   eq(res.status, 405);
+  assert(/POST/.test(res.headers.allow || ''), 'Allow header');
+  res = await request('DELETE', '/mcp');
+  eq(res.status, 204);
 });
 
-await test('worker: initialize, notification (202), ping', async () => {
+await test('http: initialize, notification (202), ping', async () => {
   let { res, body } = await rpc({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 't', version: '1' } } });
   eq(res.status, 200);
+  eq(res.headers['mcp-protocol-version'], '2025-03-26');
   eq(body.result.protocolVersion, '2025-03-26');
   eq(body.result.serverInfo.name, 'danielsilion');
   assert(body.result.capabilities.tools && body.result.capabilities.resources, 'capabilities');
@@ -224,13 +248,13 @@ await test('worker: initialize, notification (202), ping', async () => {
   assert(body.result && !body.error, 'ping');
 });
 
-await test('worker: tools/list exposes existing tools + evaluate_role_fit', async () => {
+await test('http: tools/list exposes existing tools + evaluate_role_fit', async () => {
   const { body } = await rpc({ jsonrpc: '2.0', id: 3, method: 'tools/list' });
   const names = body.result.tools.map((t) => t.name);
   for (const n of ['about', 'get_resume', 'get_resume_json', 'search_experience', 'get_contact', 'evaluate_role_fit']) assert(names.includes(n), 'missing tool ' + n);
 });
 
-await test('worker: tools/call for existing tools and evaluate_role_fit', async () => {
+await test('http: tools/call for existing tools and evaluate_role_fit', async () => {
   let { body } = await rpc({ jsonrpc: '2.0', id: 4, method: 'tools/call', params: { name: 'about', arguments: {} } });
   assert(/Daniel Silion/.test(body.result.content[0].text) && body.result.isError === false, 'about');
   ({ body } = await rpc({ jsonrpc: '2.0', id: 5, method: 'tools/call', params: { name: 'get_resume', arguments: {} } }));
@@ -244,11 +268,13 @@ await test('worker: tools/call for existing tools and evaluate_role_fit', async 
   ({ body } = await rpc({ jsonrpc: '2.0', id: 9, method: 'tools/call', params: { name: 'evaluate_role_fit', arguments: { job_description: STRONG_JD, role_title: 'Director of AI Engineering' } } }));
   eq(body.result.isError, false);
   eq(body.result.structuredContent.fit_signal.level, 'strong');
-  ({ body } = await rpc({ jsonrpc: '2.0', id: 10, method: 'tools/call', params: { name: 'evaluate_role_fit', arguments: { job_url: 'http://127.0.0.1/' } } }));
+  ({ body } = await rpc({ jsonrpc: '2.0', id: 10, method: 'tools/call', params: { name: 'evaluate_role_fit', arguments: { job_description: STRETCH_JD } } }));
+  eq(body.result.structuredContent.fit_signal.level, 'stretch');
+  ({ body } = await rpc({ jsonrpc: '2.0', id: 20, method: 'tools/call', params: { name: 'evaluate_role_fit', arguments: { job_url: 'http://127.0.0.1/' } } }));
   eq(body.result.isError, true);
 });
 
-await test('worker: resources/list and resources/read', async () => {
+await test('http: resources/list and resources/read', async () => {
   let { body } = await rpc({ jsonrpc: '2.0', id: 11, method: 'resources/list' });
   eq(body.result.resources.length, 3);
   ({ body } = await rpc({ jsonrpc: '2.0', id: 12, method: 'resources/read', params: { uri: 'danielsilion://llms.txt' } }));
@@ -257,7 +283,7 @@ await test('worker: resources/list and resources/read', async () => {
   eq(body.error.code, -32002);
 });
 
-await test('worker: invalid JSON-RPC handling', async () => {
+await test('http: invalid JSON-RPC handling and batch requests', async () => {
   let { res, body } = await rpc('{not json');
   eq(res.status, 400); eq(body.error.code, -32700);
   ({ body } = await rpc({ id: 14, method: 'ping' }));
@@ -268,9 +294,23 @@ await test('worker: invalid JSON-RPC handling', async () => {
   eq(body.error.code, -32602);
   ({ res } = await rpc({ jsonrpc: '2.0', id: 17, method: 'ping' }, { 'mcp-protocol-version': '1999-01-01' }));
   eq(res.status, 400);
+  ({ res } = await rpc({ jsonrpc: '2.0', id: 21, method: 'ping' }, { 'content-type': 'text/plain' }));
+  eq(res.status, 415);
   ({ body } = await rpc([{ jsonrpc: '2.0', id: 18, method: 'ping' }, { jsonrpc: '2.0', method: 'notifications/initialized' }, { jsonrpc: '2.0', id: 19, method: 'tools/list' }]));
   assert(Array.isArray(body) && body.length === 2, 'batch returns only responses');
 });
+
+await test('http: request body-size guard (256 KB)', async () => {
+  eq(MAX_BODY_BYTES, 256 * 1024);
+  const big = JSON.stringify({ jsonrpc: '2.0', id: 22, method: 'tools/call', params: { name: 'evaluate_role_fit', arguments: { job_description: 'x'.repeat(MAX_BODY_BYTES + 1024) } } });
+  const res = await request('POST', '/mcp', { body: big });
+  eq(res.status, 413);
+  eq(JSON.parse(res.text).error.code, -32600);
+  const ok = await rpc({ jsonrpc: '2.0', id: 23, method: 'ping' });
+  eq(ok.res.status, 200, 'server still healthy after oversized request');
+});
+
+await new Promise((resolve) => httpServer.close(resolve));
 
 // --- local stdio ------------------------------------------------------------
 function stdioSession(messages, { cwd = ROOT } = {}) {
