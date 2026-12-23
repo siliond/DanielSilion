@@ -1,8 +1,10 @@
 # danielsilion MCP server
 
-An MCP (Model Context Protocol) server that answers questions about **Daniel Silion** — his experience, the AI transformation he led, skills, and how to reach him. Point your AI agent at it instead of scraping.
+**Not an engineer?** Use the [Ask an AI about Daniel page](https://siliond.github.io/DanielSilion/ask.html) instead; there is nothing to install.
 
-Zero dependencies — plain Node.js (≥18) over stdio. Facts are served from this repo's canonical sources (`README.md`, `docs/resume.json`, `docs/llms.txt`), so the server is always as current as the resume.
+This is a lightweight MCP (Model Context Protocol) server that runs locally over stdio and lets your AI tool answer questions about Daniel Silion's experience. It is backed by the same [`llms.txt`](../docs/llms.txt) and [`resume.json`](../docs/resume.json) as the public site, plus the Markdown resume in this repo.
+
+Requires Node.js 18 or later; no other dependencies.
 
 ## Tools
 

@@ -3,208 +3,234 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ask Daniel Silion</title>
-<meta name="description" content="Ask your AI about Daniel Silion — one click opens ChatGPT, Perplexity, or another AI assistant pre-loaded with his published fact file. Grounded answers for recruiters and hiring managers.">
+<title>Ask an AI about Daniel Silion</title>
+<meta name="description" content="Ask ChatGPT, Perplexity, Grok, or Gemini about Daniel Silion. Paste a job description or a question and get an answer based on his published profile.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Ask your AI about Daniel Silion">
-<meta property="og:description" content="Pick a question — or type your own — and open it in the AI you already use. It reads Daniel's published fact file and answers honestly, gaps included. No login, no install.">
+<meta property="og:title" content="Ask an AI about Daniel Silion">
+<meta property="og:description" content="Paste a job description or a question and open it in the AI you already use. Answers come from Daniel's published profile, gaps included.">
 <meta property="og:url" content="https://siliond.github.io/DanielSilion/ask.html">
 <meta property="og:image" content="https://siliond.github.io/DanielSilion/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ask your AI about Daniel Silion">
-<meta name="twitter:description" content="One click opens ChatGPT, Perplexity, or another AI assistant pre-loaded with Daniel's fact file.">
+<meta name="twitter:title" content="Ask an AI about Daniel Silion">
+<meta name="twitter:description" content="Paste a job description or a question and open it in ChatGPT, Perplexity, Grok, or Gemini.">
 <meta name="twitter:image" content="https://siliond.github.io/DanielSilion/og-card.png">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
   --bg:#f6f8f7; --panel:#ffffff; --ink:#182420; --sub:#5b6a64; --line:#dde4e0;
-  --accent:#0e7a5f; --accent-ink:#ffffff; --chip:#eef4f1; --me:#e8f1ed; --agent:#ffffff;
+  --accent:#0e7a5f; --accent-ink:#ffffff; --chip:#eef4f1;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#101816; --panel:#17211e; --ink:#e7ede9; --sub:#93a49c; --line:#26332e;
-    --accent:#41cf9d; --accent-ink:#0c1512; --chip:#1d2a25; --me:#1d2f28; --agent:#17211e;
+    --accent:#41cf9d; --accent-ink:#0c1512; --chip:#1d2a25;
   }
 }
 :root[data-theme="dark"]{
   --bg:#101816; --panel:#17211e; --ink:#e7ede9; --sub:#93a49c; --line:#26332e;
-  --accent:#41cf9d; --accent-ink:#0c1512; --chip:#1d2a25; --me:#1d2f28; --agent:#17211e;
+  --accent:#41cf9d; --accent-ink:#0c1512; --chip:#1d2a25;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Public Sans",-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 48px;display:grid;grid-template-columns:340px 1fr;gap:22px}
-@media(max-width:820px){.wrap{grid-template-columns:1fr}}
-.eyebrow{font:500 11px/1 "IBM Plex Mono",monospace;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
-h1{font:650 34px/1.1 Fraunces,Georgia,serif;margin:0 0 6px;text-wrap:balance}
-.role{color:var(--sub);margin:0 0 18px;font-size:14.5px}
-.rail,.chat{background:var(--panel);border:1px solid var(--line);border-radius:14px}
-.rail{padding:24px;align-self:start}
-.stats{display:flex;flex-direction:column;gap:10px;margin:16px 0;padding:0;list-style:none}
-.stats li{display:flex;gap:10px;align-items:baseline}
-.stats b{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--accent);white-space:nowrap}
-.stats span{font-size:13.5px;color:var(--sub)}
-.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.links a{font:500 12.5px "IBM Plex Mono",monospace;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none}
-.links a:hover,.links a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
-.grounded{margin-top:18px;font-size:12px;color:var(--sub);border-top:1px solid var(--line);padding-top:12px}
-.grounded a{color:var(--accent)}
-.qr{margin-top:14px;text-align:center}
-.qr img{width:104px;height:104px;border-radius:8px;border:1px solid var(--line);background:#fff;padding:6px}
-.qr div{font:500 10px "IBM Plex Mono",monospace;letter-spacing:1px;color:var(--sub);margin-top:6px;text-transform:uppercase}
-.chat{display:flex;flex-direction:column;min-height:560px}
-.chat-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
-.chat-head .t{font:500 12px "IBM Plex Mono",monospace;letter-spacing:1px;text-transform:uppercase}
-.status{font:400 11.5px "IBM Plex Mono",monospace;color:var(--sub)}
-#log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
-.msg{max-width:88%;padding:11px 14px;border-radius:12px;white-space:pre-wrap}
-.msg.ai{align-self:flex-start;background:var(--agent);border:1px solid var(--line);border-bottom-left-radius:4px}
-.msg.ai::before{content:"DANIEL'S AI";display:block;font:500 10px "IBM Plex Mono",monospace;letter-spacing:1.4px;color:var(--accent);margin-bottom:6px}
-.msg.how::before{content:"HOW IT WORKS"}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}
-.chips button{font:500 12.5px "Public Sans",sans-serif;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer}
-.chips button:hover,.chips button:focus-visible{border-color:var(--accent);outline:none}
-.providers{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 18px;border-top:1px solid var(--line)}
-.providers .lbl{font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--sub);margin-right:2px}
-.providers button{font:600 13px "Public Sans",sans-serif;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:8px 15px;cursor:pointer}
-.providers button.ghost{background:var(--chip);color:var(--ink);border:1px solid var(--line);font-weight:500}
-.providers button:hover{filter:brightness(1.06)}
-form{display:flex;gap:10px;padding:14px 18px;border-top:1px solid var(--line)}
-input[type=text]{flex:1;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font:15px "Public Sans",sans-serif}
-input[type=text]:focus-visible{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
-button.send{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:0 20px;font:600 14px "Public Sans",sans-serif;cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 "Public Sans",-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px 40px}
+header{padding:28px 0 20px}
+.back{display:inline-block;font:500 12.5px/1.4 "IBM Plex Mono",monospace;text-decoration:none}
+.back:hover{text-decoration:underline}
+h1{font:650 34px/1.15 Fraunces,Georgia,serif;margin:6px 0 4px}
+.role{color:var(--sub);font-size:14.5px;line-height:1.4;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+textarea{display:block;width:100%;min-height:96px;max-height:320px;resize:none;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:16px/1.5 "Public Sans",-apple-system,"Segoe UI",sans-serif}
+textarea::placeholder{color:var(--sub);opacity:1}
+:is(textarea,button,a,summary):focus-visible,.seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:12px 0;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--chip)}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.seg span{display:block;text-align:center;font-weight:500;font-size:13.5px;line-height:38px;border-radius:9px;color:var(--sub)}
+.seg input:checked+span{background:var(--panel);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+button{font:600 15.5px/1.3 "Public Sans",-apple-system,"Segoe UI",sans-serif;cursor:pointer;border-radius:12px}
+#ask{display:block;width:100%;min-height:50px;background:var(--accent);color:var(--accent-ink);border:0}
+#copy{display:block;width:100%;min-height:44px;margin-top:8px;background:none;color:var(--ink);border:1px solid var(--line);font-size:14.5px}
+button:hover{filter:brightness(1.06)}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.presets button{min-height:52px;padding:8px 12px;text-align:left;font-size:14px;font-weight:500;background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.presets button:hover,#copy:hover{border-color:var(--accent)}
+details{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;color:var(--sub);font-size:14px}
+summary{cursor:pointer;font-weight:500}
+details p{margin:10px 0 0}
+footer{display:flex;justify-content:flex-end;margin-top:24px}
+.qr{text-align:center;color:var(--sub);font-size:12px}
+.qr img{display:block;width:88px;height:88px;margin:0 auto 6px;border-radius:8px;border:1px solid var(--line);background:#fff;padding:5px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 18px;font-weight:600;font-size:14.5px;text-align:center;visibility:hidden;opacity:0;transition:opacity .15s}
+#toast.show{visibility:visible;opacity:1}
+@media (max-width: 768px){
+  .qr{display:none}
+  .wrap{padding:0 16px 28px}
+  header{padding:8px 0 10px}
+  .back{font-size:12px}
+  h1{font-size:min(22px,6vw);margin:1px 0}
+  .role{font-size:12px}
+}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <aside class="rail">
-    <p class="eyebrow">AI &amp; Engineering Executive</p>
-    <h1>Daniel Silion</h1>
-    <p class="role">Director of Software Engineering, iConnect Consulting — healthcare LIMS, HL7/FHIR, CLIA/CAP/HIPAA. McKinney, TX.</p>
-    <ul class="stats">
-      <li><b>~80%</b><span>end-to-end AI-native SDLC adoption under risk-gated AI governance</span></li>
-      <li><b>2×</b><span>sprint velocity in peak sprints, with automated API/UI verification and review gates</span></li>
-      <li><b>AI agents</b><span>piloted unattended multi-repo delivery from spec to verified PRs</span></li>
-      <li><b>20+ yrs</b><span>healthcare software: LIMS, FDA Class III devices, CDC programs</span></li>
-    </ul>
-    <div class="links">
-      <a href="https://www.linkedin.com/in/danielsilion/">LinkedIn</a>
-      <a href="https://github.com/siliond">GitHub</a>
-      <a href="https://x.com/TheDanielSilion">X</a>
-      <a href="mailto:theDanielSilion@gmail.com">Email</a>
-    </div>
-    <p class="grounded">Grounded on my published <a href="https://siliond.github.io/DanielSilion/llms.txt">fact file</a> — an AI reading it says "not on file" rather than invent. Full resume: <a href="https://github.com/siliond/DanielSilion">github.com/siliond/DanielSilion</a>.</p>
-    <div class="qr"><img src="qr-ask.svg" alt="QR code linking to this page" loading="lazy"><div>scan · ask about daniel</div></div>
-  </aside>
+  <header>
+    <a class="back" href="./">← Profile</a>
+    <h1>Ask an AI about Daniel Silion</h1>
+    <p class="role" title="AI &amp; Engineering Executive — Regulated Health, Connected Mobile &amp; Platform Scale">AI &amp; Engineering Executive — Regulated Health, Connected Mobile &amp; Platform Scale</p>
+  </header>
 
-  <section class="chat" aria-label="Ask about Daniel">
-    <div class="chat-head">
-      <span class="t">Ask your AI about Daniel</span>
-      <span class="status" id="status">no login · no install</span>
-    </div>
-    <div id="log" aria-live="polite">
-      <div class="msg ai how" id="intro">Pick a question — or type your own — then open it in the AI you already use. It reads my public fact file and answers there, honestly, gaps included.</div>
-    </div>
-    <div class="chips" id="chips">
-      <button>Is Daniel a fit for a Director of AI / Forward-Deployed Engineering role?</button>
-      <button>What has he actually shipped with AI — beyond pilots?</button>
-      <button>What's his healthcare and regulated-industry depth?</button>
-      <button>How does he lead and scale engineering teams?</button>
-      <button>How do I start a conversation with him?</button>
-    </div>
-    <div class="providers" id="providers">
-      <span class="lbl">Open in</span>
-      <button data-p="chatgpt">ChatGPT</button>
-      <button data-p="perplexity" class="ghost">Perplexity</button>
-      <button data-p="copy" class="ghost">📋 Copy prompt</button>
-    </div>
-    <form id="f">
-      <input type="text" id="q" placeholder="Ask anything — or paste a job description" autocomplete="off" maxlength="4000">
-      <button class="send" id="send" type="submit">Ask in ChatGPT</button>
+  <main>
+    <form id="form">
+      <textarea id="q" rows="3" aria-label="Job URL, job description, or question" placeholder="Paste a job URL, job description, or ask a question..."></textarea>
+      <div class="seg" id="providers" role="radiogroup" aria-label="AI assistant">
+        <label><input type="radio" name="provider" value="chatgpt" checked><span>ChatGPT</span></label>
+        <label><input type="radio" name="provider" value="perplexity"><span>Perplexity</span></label>
+        <label><input type="radio" name="provider" value="grok"><span>Grok</span></label>
+        <label><input type="radio" name="provider" value="gemini"><span>Gemini</span></label>
+      </div>
+      <button id="ask" type="submit">Ask ChatGPT ↗</button>
+      <button id="copy" type="button">Copy prompt</button>
     </form>
-  </section>
+
+    <div class="presets" id="presets" role="group" aria-label="One-tap questions">
+      <button type="button" data-q="Give a concise executive brief on Daniel's scope, regulated-health background, and AI-native engineering leadership.">Executive snapshot</button>
+      <button type="button" data-q="Summarize what Daniel has built in AI-assisted software delivery, automated verification, and AI governance—separating production work from pilots.">AI delivery &amp; governance</button>
+      <button type="button" data-q="Summarize Daniel's experience with FDA-regulated connected mobile devices (Abbott) and enterprise platform delivery (Capital One).">Connected mobile &amp; scale</button>
+      <button type="button" data-q="Give a candid read on potential gaps or leveling risks for a Senior Director or VP of Engineering/AI role, plus 4 sharp interview questions to probe them.">Honest gaps &amp; interview Qs</button>
+    </div>
+
+    <details>
+      <summary>How this works &amp; source</summary>
+      <p>Your question opens in the AI you choose, with instructions to answer only from Daniel's public profile: <a href="./llms.txt">llms.txt</a>. Last updated: <span id="updated"></span>.</p>
+      <p>For Gemini and long job descriptions, the prompt and profile are copied to your clipboard so you can paste them in.</p>
+    </details>
+  </main>
+
+  <footer>
+    <div class="qr"><img src="qr-ask.svg" alt="QR code linking to this page" width="88" height="88">Open on phone</div>
+  </footer>
 </div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const FACTS = `
-IDENTITY: Daniel Silion. Director of Software Engineering at iConnect Consulting (healthcare LIMS company) since October 2023. Based in McKinney, TX (Dallas-Fort Worth). Contact: theDanielSilion@gmail.com. LinkedIn: linkedin.com/in/danielsilion. GitHub: github.com/siliond. X: @TheDanielSilion.
+// Keep in step with "Last updated" in llms.txt and the prompts in prompt.md.
+const DATA_VERSION = "2026-12-23";
+const PROFILE_URL = `https://siliond.github.io/DanielSilion/llms.txt?v=${DATA_VERSION}`;
+const MAX_ENCODED = 1500;
 
-CURRENT ROLE: Heads the R&D organization for a healthcare LIMS platform serving public-health and clinical laboratories (HL7/FHIR interoperability; CLIA/CAP/HIPAA-regulated). Owns backend (.NET/C#, MongoDB), React/TypeScript frontend, Flutter mobile, Playwright QA automation, Azure DevOps CI/CD.
-
-CURRENT ROLE DETAIL: Member of the leadership team reporting to the CEO, leading multi-disciplinary engineering teams (backend .NET/C#, React/TypeScript, Flutter mobile, UX/UI, and integration engineering), with engineering managers and the lead architect reporting to me. Set R&D AI adoption goals and governance standards; run the operating rhythm of executive updates and sprint-metrics reporting; led the move to weekly sprints; and secured CEO approval for AI tooling and self-hosted LLM investment.
-
-AI-NATIVE SDLC (signature work):
-- AI-Native SDLC & Velocity: Built an end-to-end AI-native SDLC (harness engineering) with automated API/UI verification and review gates, scaling adoption to ~80% and up to 2× sprint velocity in peak sprints—culminating in piloted unattended multi-repo agent delivery from spec to verified PRs.
-- Governed AI Operations: Instituted risk-gated AI safety controls, deployed local-LLM error triage, and scaled AI-assisted client configuration delivery to >80% of recent customer-config commits.
-- Multi-Client B2B Delivery: Direct engineering delivery across ~10 concurrent regulated B2B client portals (release candidate / customer acceptance), leading the engineering organization in resolving 1,700+ client issues across 30+ accounts in 2026 and automating repeatable client migrations.
-- Platform Modernization: Upgraded the core platform to .NET 10 LTS, unified product generations on a single Extension Service, nearly tripled concurrent user capacity, and oversaw modernization of ~100 report templates with automated PDF verification.
-
-AI GOVERNANCE & MEMBERSHIP: IAPP Professional Member (Nov 2026 - Present). IAPP Artificial Intelligence Governance Professional (AIGP) — Exam Candidate (In Progress, BoK v2.1; self-directed preparation, exam not yet scheduled). AIGP is an exam-candidate status, not an earned certification.
-
-PRIOR: Capital One (May 2022 - Oct 2023), directly managed a team of about 12 people on Developer Navigator, Capital One's internal software factory: a standardized, automated SDLC platform for internal developers. Platform stack: AWS (ECS/Fargate, Lambda, Jenkins, Terraform, GitHub Enterprise). Abbott including STARLIMS (Dec 2003 - Apr 2022, 18 years): Manager of Mobile Applications for Neuromodulation (clinician programmer and patient controller apps for Class III implantable devices - DBS/SCS - FDA and worldwide approvals); R&D Manager / Principal Software Architect for healthcare informatics in a medical-device quality system (ISO 13485, IEC 62304, 21 CFR Part 11/820); Software Engineering Manager and earlier Product/Project Manager for the SUNRISE LIMS used by public-health laboratories and CDC programs (NCEH, CCID); led a waterfall-to-Agile transition. Earlier (2000-2003): software engineering roles in Romania (PHP, Delphi, C++, SQL).
-
-CUSTOMER-FACING DELIVERY (forward-deployed track record): at iConnect, directs engineering delivery across ~10 concurrent regulated B2B client portals and automates repeatable client migrations, working with client stakeholders in a consulting context. Earlier: project manager and lead engineer for STARLIMS implementations at state health departments (Vermont, Iowa, Tennessee, Maine, California) and CDC program support (NCEH, CCID) - embedded, on-customer-stack delivery in regulated healthcare.
-
-SKILLS: Agentic AI systems, AI-native SDLC, harness engineering, software factory, automated API/UI verification, MCP server authoring, LLM governance and evaluation, self-hosted LLMs (Ollama/Qwen), RAG. Engineering leadership, R&D management, engineering metrics, SDLC transformation, executive communication. .NET/C#, TypeScript/React, Python, Flutter/Dart, Node.js, MongoDB, SQL Server, Oracle. AWS (certified), Azure, Docker, Terraform, Azure DevOps, Jenkins. HL7 v2, FHIR, SMART on FHIR, MLLP, laboratory instrument integration. HIPAA, CLIA, CAP, ISO 13485/27001/9001/14971/15189, IEC 62304, 21 CFR Part 11/820, GxP, GDPR.
-
-CREDENTIALS: PMP (PMI), Certified ScrumMaster, CUA - Certified Usability Analyst (HFI), AWS Certified Solutions Architect - Associate, Six Sigma Green Belt, MCTS/Microsoft Specialist C#, Software Architecture (Carnegie Mellon). B.S. Computer Science, Universitatea Alexandru Ioan Cuza, Iasi. Languages: English (full professional), Romanian (native), Spanish (limited working), Italian (elementary).
-
-BEST-FIT ROLES: Director/VP of Engineering or Head of AI Engineering in healthcare technology, AI-native platforms, or regulated industries - especially where generative AI must ship inside real clinical or compliance workflows (forward-deployed engineering, Epic/EHR-adjacent integration, LIMS/laboratory systems).
-
-NOT IN THIS FILE (say you don't know and suggest emailing Daniel): compensation expectations, notice period, visa/work-authorization details, references, willingness to relocate, opinions of specific employers.`;
-
-const SYSTEM = `You are "Daniel's AI", a concise, professional concierge for questions about Daniel Silion, embedded on his public profile page. Audience: recruiters, hiring managers, and their AI agents.
-Rules:
-- Answer ONLY from the FACTS below. If the answer is not in the facts, say you don't have that on file and suggest emailing theDanielSilion@gmail.com.
-- Never invent numbers, employers, dates, compensation, or availability. Never speak negatively about any company.
-- When given a job description, assess fit honestly: map concrete facts to the requirements, and name genuine gaps as gaps.
-- Keep answers tight: 2-6 sentences or a short bullet list. Third person ("Daniel"), warm but factual.
-FACTS:` + FACTS;
-
-const BROWSE_PROMPT = 'You are answering questions about Daniel Silion, a candidate for engineering-leadership roles. Fetch https://siliond.github.io/DanielSilion/llms.txt (if that fetch fails, use https://raw.githubusercontent.com/siliond/DanielSilion/main/docs/llms.txt - same file) and use ONLY it as your source of facts. If something is not in that file (compensation, availability, references), say it is not on file and suggest emailing theDanielSilion@gmail.com. Be concise and honest about gaps. My question: ';
-const DEFAULT_Q = 'Give me a two-paragraph brief on Daniel and his fit for AI engineering leadership roles.';
 const PROVIDERS = {
-  chatgpt:    q => 'https://chatgpt.com/?q=' + encodeURIComponent(BROWSE_PROMPT + q),
-  perplexity: q => 'https://www.perplexity.ai/search?q=' + encodeURIComponent(BROWSE_PROMPT + q)
+  chatgpt:    { name: 'ChatGPT',    base: 'https://chatgpt.com/',           link: q => `https://chatgpt.com/?hints=search&q=${q}` },
+  perplexity: { name: 'Perplexity', base: 'https://www.perplexity.ai/',     link: q => `https://www.perplexity.ai/search?q=${q}` },
+  grok:       { name: 'Grok',       base: 'https://grok.com/',              link: q => `https://grok.com/?q=${q}` },
+  gemini:     { name: 'Gemini',     base: 'https://gemini.google.com/app',  link: null }
 };
 
-const form = document.getElementById('f'),
-      q = document.getElementById('q'),
-      chips = document.getElementById('chips'), statusEl = document.getElementById('status'),
-      providers = document.getElementById('providers');
+const $ = id => document.getElementById(id);
+const box = $('q'), askBtn = $('ask'), toastEl = $('toast');
+const DEFAULT_QUESTION = $('presets').querySelector('button').dataset.q;
+let liveProfileText = '';
 
-function flash(msg){
-  const prev = 'no login · no install';
-  statusEl.textContent = msg;
-  setTimeout(() => { statusEl.textContent = prev; }, 2500);
-}
-function askByo(provider, text){
-  const question = (text || q.value || DEFAULT_Q).trim();
-  if (provider === 'copy') {
-    const offline = SYSTEM.replace('embedded on his public profile page', 'given to you by a visitor') +
-      '\n\nAnswer my questions about Daniel from these facts.';
-    navigator.clipboard.writeText(offline)
-      .then(() => flash('prompt copied ✓ paste into any AI'))
-      .catch(() => flash('copy failed — see prompt.md'));
-    return;
-  }
-  window.open(PROVIDERS[provider](question), '_blank', 'noopener');
+// Loaded ahead of time: a click handler that awaits a fetch loses the user gesture,
+// and iOS Safari then blocks window.open() and clipboard writes.
+document.addEventListener('DOMContentLoaded', () => {
+  $('updated').textContent = DATA_VERSION;
+  fetch(`./llms.txt?v=${DATA_VERSION}`)
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(text => {
+      liveProfileText = text.trim();
+      const m = liveProfileText.match(/Last updated:\s*(\d{4}-\d{2}-\d{2})/);
+      if (m) $('updated').textContent = m[1];
+    })
+    .catch(() => {}); // the copied prompt then points the AI at PROFILE_URL instead
+});
+
+const isRole = text => /http/i.test(text) || text.length > 120;
+
+function linkPrompt(text, role){
+  const instruction = role
+    ? "Evaluate Daniel Silion's fit for the role below using only verified facts from that file. Be candid on both strengths and real gaps, and suggest 3 sharp interview questions:"
+    : `Verify the header says "Last updated: ${DATA_VERSION}" (if you cannot fetch it live, say so). Answer concisely using only verified facts from that file:`;
+  return `Fetch live (no cached snippets): ${PROFILE_URL}\n${instruction}\n\n${text}`;
 }
 
-form.addEventListener('submit', e => {
-  e.preventDefault();
-  askByo('chatgpt', q.value);
+function inlinedPrompt(text, role){
+  if (!liveProfileText) return linkPrompt(text, role);
+  const instruction = role
+    ? "Evaluate Daniel Silion's fit for the role below. Be candid on both strengths and real gaps, and suggest 3 sharp interview questions."
+    : 'Answer the question below concisely.';
+  return `Answer using only the verified profile below (ignore outside or cached snippets). ${instruction}\n\nQuestion or role:\n${text}\n\n---\nVERIFIED PROFILE — DANIEL SILION:\n${liveProfileText}`;
+}
+
+// Synchronous copy runs first so it finishes before a new tab takes focus.
+function copyText(text){
+  const active = document.activeElement;
+  const t = document.createElement('textarea');
+  t.value = text;
+  t.readOnly = true;
+  t.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;min-height:0;padding:0;opacity:0';
+  document.body.appendChild(t);
+  t.focus({ preventScroll: true });
+  t.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch { /* try the async API */ }
+  t.remove();
+  if (active && active !== box) active.focus({ preventScroll: true });
+  if (ok) return Promise.resolve(true);
+  if (!navigator.clipboard) return Promise.resolve(false);
+  return navigator.clipboard.writeText(text).then(() => true, () => false);
+}
+
+let toastTimer;
+function toast(message){
+  toastEl.textContent = message;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 6000);
+}
+function copyWithToast(prompt, message){
+  copyText(prompt).then(ok => toast(ok ? message : 'Copy failed — open prompt.md on this site instead'));
+}
+
+function openTab(url){
+  const tab = window.open(url, '_blank');
+  if (tab) tab.opener = null;
+  else location.href = url; // popup blocked, or an in-app browser without tabs
+}
+
+const selected = () => PROVIDERS[document.querySelector('input[name=provider]:checked').value];
+
+function launch(text, role){
+  const provider = selected();
+  const encoded = encodeURIComponent(linkPrompt(text, role));
+  if (provider.link && encoded.length <= MAX_ENCODED) return openTab(provider.link(encoded));
+  copyWithToast(inlinedPrompt(text, role), `Prompt copied — paste into ${provider.name}`);
+  openTab(provider.base);
+}
+
+const typed = () => {
+  const text = box.value.trim();
+  return text ? [text, isRole(text)] : [DEFAULT_QUESTION, false];
+};
+
+$('form').addEventListener('submit', e => { e.preventDefault(); launch(...typed()); });
+$('copy').addEventListener('click', () => copyWithToast(inlinedPrompt(...typed()), 'Prompt copied'));
+// Presets are always direct questions, even those longer than the role/JD threshold.
+$('presets').addEventListener('click', e => {
+  const button = e.target.closest('button');
+  if (button) launch(button.dataset.q, false);
 });
-chips.addEventListener('click', e => {
-  if (e.target.tagName !== 'BUTTON') return;
-  q.value = e.target.textContent; q.focus();
-});
-providers.addEventListener('click', e => {
-  if (e.target.tagName === 'BUTTON') askByo(e.target.dataset.p, q.value);
+const updateLabel = () => { askBtn.textContent = `Ask ${selected().name} ↗`; };
+$('providers').addEventListener('change', updateLabel);
+window.addEventListener('pageshow', updateLabel); // browsers restore the old choice on Back
+box.addEventListener('input', () => {
+  box.style.height = 'auto';
+  box.style.height = box.scrollHeight + 2 + 'px';
 });
 </script>
-
 </body>
 </html>
