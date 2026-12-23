@@ -1,0 +1,17 @@
+{
+  "name": "danielsilion-mcp",
+  "version": "1.1.0",
+  "private": true,
+  "description": "MCP server for Daniel Silion's public profile: local stdio server and hosted Streamable HTTP Cloudflare Worker sharing mcp/core.js.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.mjs",
+    "dev:worker": "npx wrangler dev",
+    "deploy:worker": "npx wrangler deploy"
+  },
+  "license": "MIT"
+}

@@ -132,7 +132,7 @@ const rel = (p) => path.join(ROOT, p);
 
 // 4. Sanitization ----------------------------------------------------------
 {
-  const publicFiles = ['README.md', 'linkedin-updates.md', 'docs/llms.txt', 'docs/resume.json', 'docs/prompt.md', 'docs/index.html', 'docs/ask.html', 'mcp/README.md', 'mcp/server.js'];
+  const publicFiles = ['README.md', 'linkedin-updates.md', 'docs/llms.txt', 'docs/resume.json', 'docs/prompt.md', 'docs/index.html', 'docs/ask.html', 'mcp/README.md', 'mcp/server.js', 'mcp/core.js', 'mcp/worker.js', 'mcp/wrangler.toml', 'mcp/test.mjs'];
   const forbidden = [
     // Only non-sensitive, publicly known terms are hardcoded here; employer-specific
     // terms are reviewed by eye (see AGENTS.md section 2).
