@@ -9,9 +9,43 @@ It comes in two forms that share one implementation ([`core.js`](core.js)):
 | Form | Entry point | Transport | Profile data |
 |---|---|---|---|
 | **Local** | [`server.js`](server.js) | stdio (newline-delimited JSON-RPC 2.0) | Local repo files (offline-safe); falls back to the live site if a file is missing |
-| **Hosted remote** | [`http-server.js`](http-server.js) + [`Dockerfile`](Dockerfile) | Streamable HTTP on Google Cloud Run (optional Firebase Hosting rewrite) | Live [`llms.txt`](https://siliond.github.io/DanielSilion/llms.txt) and [`resume.json`](https://siliond.github.io/DanielSilion/resume.json), with a raw.githubusercontent.com fallback, cached in memory for ~10 minutes |
+| **Hosted remote (live)** | [`http-server.js`](http-server.js) + [`Dockerfile`](Dockerfile) | Streamable HTTP on Google Cloud Run: https://danielsilion-mcp-123047329609.us-central1.run.app/mcp | Live [`llms.txt`](https://siliond.github.io/DanielSilion/llms.txt) and [`resume.json`](https://siliond.github.io/DanielSilion/resume.json), with a raw.githubusercontent.com fallback, cached in memory for ~10 minutes |
 
-Both require Node.js 22 or later; no other dependencies. The hosted server has not been deployed yet; deployment needs Daniel's approval (see below).
+Both require Node.js 22 or later; no other dependencies.
+
+## Quick connect (hosted remote MCP)
+
+The hosted remote MCP server is live on Google Cloud Run. Point any remote MCP client (Streamable HTTP) at:
+
+- **MCP endpoint:** https://danielsilion-mcp-123047329609.us-central1.run.app/mcp
+- **Health check:** https://danielsilion-mcp-123047329609.us-central1.run.app/health
+
+Clients with native remote MCP support:
+
+```json
+{
+  "mcpServers": {
+    "danielsilion": {
+      "url": "https://danielsilion-mcp-123047329609.us-central1.run.app/mcp"
+    }
+  }
+}
+```
+
+Clients that only support stdio can bridge to the remote endpoint with `mcp-remote`:
+
+```json
+{
+  "mcpServers": {
+    "danielsilion": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://danielsilion-mcp-123047329609.us-central1.run.app/mcp"]
+    }
+  }
+}
+```
+
+Then ask your agent: *"Is Daniel Silion a fit for our Director of AI Engineering role? Use the danielsilion server."* Setup for the local stdio server and self-deploy instructions are below.
 
 ## Tools
 
@@ -88,7 +122,7 @@ It is a zero-dependency Node 22 `node:http` server ([`http-server.js`](http-serv
 
 Environment variables: `PORT` (set by Cloud Run; defaults to `8080`) and optional `PROFILE_TTL_SECONDS` (profile cache lifetime; defaults to `600`).
 
-### Deploy to Cloud Run (only after Daniel approves)
+### Deploy / redeploy to Cloud Run
 
 ```bash
 gcloud auth login
@@ -102,9 +136,9 @@ gcloud run deploy danielsilion-mcp \
   --max-instances 2
 ```
 
-`--source mcp` builds the image from `mcp/Dockerfile` with Cloud Build. `--allow-unauthenticated` makes the endpoint public, which is appropriate because it serves only Daniel's public profile and is read-only. The command prints the service URL (`https://danielsilion-mcp-<hash>-uc.a.run.app`); the MCP endpoint is that URL plus `/mcp`.
+`--source mcp` builds the image from `mcp/Dockerfile` with Cloud Build. `--allow-unauthenticated` makes the endpoint public, which is appropriate because it serves only Daniel's public profile and is read-only. The live deployment's MCP endpoint is https://danielsilion-mcp-123047329609.us-central1.run.app/mcp.
 
-No Google Cloud project ID, service-account key, or other secret is stored in this repository. No hosted URL is published on the site until a deployment actually exists.
+No Google Cloud project ID, service-account key, or other secret is stored in this repository.
 
 ### Optional: Firebase Hosting rewrite
 
@@ -137,7 +171,7 @@ Clients with native remote support:
 {
   "mcpServers": {
     "danielsilion": {
-      "url": "https://<cloud-run-service-url>/mcp"
+      "url": "https://danielsilion-mcp-123047329609.us-central1.run.app/mcp"
     }
   }
 }
@@ -150,7 +184,7 @@ Clients that only support stdio can bridge to the remote endpoint with `mcp-remo
   "mcpServers": {
     "danielsilion": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://<cloud-run-service-url>/mcp"]
+      "args": ["-y", "mcp-remote", "https://danielsilion-mcp-123047329609.us-central1.run.app/mcp"]
     }
   }
 }
@@ -159,7 +193,7 @@ Clients that only support stdio can bridge to the remote endpoint with `mcp-remo
 Quick check with `curl`:
 
 ```bash
-curl -s https://<cloud-run-service-url>/mcp \
+curl -s https://danielsilion-mcp-123047329609.us-central1.run.app/mcp \
   -H 'content-type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
 ```
