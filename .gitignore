@@ -4,3 +4,7 @@
 # Local-only: stale resume drafts (pre-2026, no iConnect) - kept off the public repo
 resume/archive/
 resume/output/
+
+# Cloudflare Workers local state (mcp/wrangler.toml)
+.wrangler/
+node_modules/

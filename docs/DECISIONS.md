@@ -23,3 +23,9 @@ Dated record of repository decisions. Newest entries at the bottom. Do not rewri
 - **Decision:** Public profile/resume/site files never expose iConnect client or state names, internal repository, environment, or ticket names, internal team-size figures, token costs, or Anthropic/Claude mentions. AIGP is always labeled Exam Candidate / In Progress.
 - **Exception:** The five historical 2003–2012 STARLIMS state names (Vermont, Iowa, Tennessee, Maine, California) are intentionally kept, per Daniel's confirmation on Dec 19, 2026.
 - **Enforcement:** `scripts/check.mjs` scans for the machine-checkable terms; reviewers check the rest manually.
+
+## 2026-12-23 — Hosted remote MCP prepared on Cloudflare Workers (not deployed)
+
+- **Decision:** Add a Streamable HTTP MCP endpoint (`mcp/worker.js`, `mcp/wrangler.toml`) for the Workers free tier, sharing all tool logic with the local stdio server through `mcp/core.js`. The hosted server reads live `llms.txt` / `resume.json` from GitHub Pages with a raw.githubusercontent.com fallback and a ~10-minute in-memory cache; the stdio server keeps reading local repo files first. Both expose the new `evaluate_role_fit` tool.
+- **Consequence:** Nothing is deployed and no hosted URL is published until Daniel approves deployment. `mcp/package.json` marks `mcp/` as ESM.
+- **Status:** Proposed in the remote MCP upgrade PR.

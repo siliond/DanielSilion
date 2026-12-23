@@ -24,3 +24,8 @@
 | Broken styles, images, or links | Use relative paths inside `docs/` (the site is served under `/DanielSilion/`, so root-relative `/...` paths break). Run `node scripts/check.mjs`. |
 | Page shows old resume copy | Confirm the content change landed on `main` in every format (files are hand-maintained). |
 | Pages build fails | Check the Pages build log in the Actions tab for the "pages build and deployment" run. |
+
+## MCP server
+
+- **Local:** `mcp/server.js` (stdio), documented in [`mcp/README.md`](mcp/README.md).
+- **Hosted remote (prepared, not deployed):** `mcp/worker.js` is a Cloudflare Workers Streamable HTTP endpoint that reads the live `llms.txt` and `resume.json` above. It is deployed only after Daniel approves, with `cd mcp && npx wrangler deploy`. No hosted URL is listed on the site until a deployment exists.
