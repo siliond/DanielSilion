@@ -72,4 +72,4 @@ Software engineering roles at Elsaco, InfoTip, Electrocontact, Transilvania Cons
 
 ---
 
-*This repository is machine-readable on purpose: see [`llms.txt`](docs/llms.txt), [`resume.json`](docs/resume.json) (JSON Resume), and the [`mcp/`](mcp/) server that answers questions about my experience. Ask your AI about me: [https://siliond.github.io/DanielSilion/ask.html](https://siliond.github.io/DanielSilion/ask.html).*
+*This repository is machine-readable on purpose: see [`llms.txt`](docs/llms.txt), [`resume.json`](docs/resume.json) (JSON Resume), and the [`mcp/`](mcp/) server that answers questions about my experience. Hosted remote MCP endpoint (Streamable HTTP, nothing to install): <https://danielsilion-mcp-123047329609.us-central1.run.app/mcp> — in clients with remote MCP support, add `{"mcpServers": {"danielsilion": {"url": "https://danielsilion-mcp-123047329609.us-central1.run.app/mcp"}}}`. Ask your AI about me: [https://siliond.github.io/DanielSilion/ask.html](https://siliond.github.io/DanielSilion/ask.html).*

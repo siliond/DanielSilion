@@ -9,7 +9,7 @@ Copy-ready prompts for any AI assistant (ChatGPT, Perplexity, Grok, Gemini, Copi
 **Ask a question:**
 
 ```
-Fetch live (no cached snippets): https://siliond.github.io/DanielSilion/llms.txt?v=2026-12-23-v2 (if that URL fails to fetch, use https://raw.githubusercontent.com/siliond/DanielSilion/main/docs/llms.txt)
+Fetch live (no cached snippets): https://siliond.github.io/DanielSilion/llms.txt?v=2026-12-23-v3 (if that URL fails to fetch, use https://raw.githubusercontent.com/siliond/DanielSilion/main/docs/llms.txt)
 Verify the header says "Last updated: 2026-12-23" (if you cannot fetch it live, say so). Answer concisely using only verified facts from that file:
 
 [your question]
@@ -18,7 +18,7 @@ Verify the header says "Last updated: 2026-12-23" (if you cannot fetch it live, 
 **Evaluate fit for a role:**
 
 ```
-Fetch live (no cached snippets): https://siliond.github.io/DanielSilion/llms.txt?v=2026-12-23-v2 (if that URL fails to fetch, use https://raw.githubusercontent.com/siliond/DanielSilion/main/docs/llms.txt)
+Fetch live (no cached snippets): https://siliond.github.io/DanielSilion/llms.txt?v=2026-12-23-v3 (if that URL fails to fetch, use https://raw.githubusercontent.com/siliond/DanielSilion/main/docs/llms.txt)
 Evaluate Daniel Silion's fit for the role below using only verified facts from that file. Be candid on both strengths and real gaps, and suggest 3 sharp interview questions:
 
 [job URL or job description]
@@ -99,7 +99,8 @@ Location: McKinney / Plano, TX (Dallas–Fort Worth). Contact: theDanielSilion@g
 - [JSON Resume](https://siliond.github.io/DanielSilion/resume.json): structured resume data
 - [Ask an AI about Daniel](https://siliond.github.io/DanielSilion/ask.html): opens ChatGPT, Perplexity, Grok, or Gemini with a prompt based on this file
 - [prompt.md](https://siliond.github.io/DanielSilion/prompt.md): copy-ready prompts for any AI assistant
-- [Local MCP server](https://github.com/siliond/DanielSilion/blob/main/mcp/README.md): query Daniel's experience from any MCP-capable agent
+- [Hosted remote MCP endpoint](https://danielsilion-mcp-123047329609.us-central1.run.app/mcp): Streamable HTTP — connect any remote MCP client directly, nothing to install
+- [MCP server setup](https://github.com/siliond/DanielSilion/blob/main/mcp/README.md): hosted and local (stdio) setup for querying Daniel's experience from any MCP-capable agent
 - [LinkedIn](https://www.linkedin.com/in/danielsilion/): profile and posts
 - [X](https://x.com/TheDanielSilion): @TheDanielSilion
 

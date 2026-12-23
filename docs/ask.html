@@ -109,6 +109,7 @@ footer{display:flex;justify-content:flex-end;margin-top:24px}
       <summary>How this works &amp; source</summary>
       <p>Your question opens in the AI you choose, with instructions to answer only from Daniel's public profile: <a href="./llms.txt">llms.txt</a>. Last updated: <span id="updated"></span>.</p>
       <p>For Gemini, Perplexity, and long job descriptions, the prompt and profile are copied to your clipboard so you can paste them in.</p>
+      <p>MCP clients can connect directly to the hosted remote MCP endpoint (Streamable HTTP): <a href="https://danielsilion-mcp-123047329609.us-central1.run.app/mcp">https://danielsilion-mcp-123047329609.us-central1.run.app/mcp</a> · <a href="https://github.com/siliond/DanielSilion/blob/main/mcp/README.md">setup</a></p>
     </details>
   </main>
 
@@ -121,7 +122,7 @@ footer{display:flex;justify-content:flex-end;margin-top:24px}
 <script>
 // Keep in step with "Last updated" in llms.txt and the prompts in prompt.md.
 // Cache-busting query value; may carry a suffix (e.g. -v2). The date shown and verified is PROFILE_DATE.
-const DATA_VERSION = "2026-12-23-v2";
+const DATA_VERSION = "2026-12-23-v3";
 const PROFILE_DATE = "2026-12-23";
 const FALLBACK_URL = "https://raw.githubusercontent.com/siliond/DanielSilion/main/docs/llms.txt";
 const PROFILE_URL = `https://siliond.github.io/DanielSilion/llms.txt?v=${DATA_VERSION}`;
