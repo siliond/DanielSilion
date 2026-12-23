@@ -6,7 +6,7 @@
     "email": "theDanielSilion@gmail.com",
     "phone": "(954) 424-1593",
     "url": "https://siliond.github.io/DanielSilion/",
-    "summary": "Engineering leader who has operationalized an end-to-end AI-native SDLC inside a CLIA-, CAP-, and HIPAA-regulated software company. Twenty-plus years delivering commercial B2B healthcare and public-health platforms, FDA Class III medical-device software, HL7/FHIR interoperability, and enterprise SDLC platforms at Capital One. At iConnect Consulting, I report to the CEO, lead the software engineering organization, and built the company's AI-native engineering platform and automated verification harness—scaling end-to-end AI-native SDLC adoption to ~80% and up to 2× sprint velocity in peak sprints under risk-gated AI governance. Active IAPP Professional Member and AIGP Exam Candidate (In Progress, BoK v2.1).",
+    "summary": "Engineering leader who has operationalized an end-to-end AI-native SDLC inside a CLIA-, CAP-, and HIPAA-regulated software company. Twenty-plus years delivering commercial B2B healthcare and public-health platforms, FDA Class III medical-device software, HL7/FHIR interoperability, and enterprise SDLC platforms at Capital One. Across my engineering leadership career, I have coached team members and coordinated with hiring managers. At iConnect Consulting, I report to the CEO, lead the software engineering organization, and built the company's AI-native engineering platform and automated verification harness—institutionalizing weekly sprints, automated API/UI verification suites, and human review gates, with end-to-end AI-native SDLC adoption of ~80% and up to 2× peak sprint velocity under risk-gated AI governance. Active IAPP Professional Member and AIGP Exam Candidate (In Progress, BoK v2.1).",
     "location": { "city": "McKinney", "region": "TX", "countryCode": "US" },
     "profiles": [
       { "network": "LinkedIn", "username": "danielsilion", "url": "https://www.linkedin.com/in/danielsilion/" },
@@ -23,7 +23,7 @@
       "startDate": "2023-10",
       "summary": "Member of the leadership team reporting to the CEO, leading multi-disciplinary engineering teams (backend .NET/C#, React/TypeScript, Flutter mobile, UX/UI, and integration engineering) through engineering managers and a lead architect. Set R&D AI adoption goals and governance standards; run the operating rhythm of executive updates and sprint-metrics reporting; led the move to weekly sprints; and secured CEO approval for AI tooling and self-hosted LLM investment.",
       "highlights": [
-        "AI-Native SDLC & Velocity: Built an end-to-end AI-native SDLC (harness engineering) with automated API/UI verification and review gates, scaling adoption to ~80% and up to 2× sprint velocity in peak sprints—culminating in piloted unattended multi-repo agent delivery from spec to verified PRs.",
+        "AI-Native SDLC & Velocity: Institutionalized weekly sprints, automated API/UI verification suites, and human review gates as a sustained engineering discipline within an end-to-end AI-native SDLC (harness engineering), reaching ~80% adoption and up to 2× peak sprint velocity—and piloted unattended multi-repo agent delivery from spec to verified PRs.",
         "Governed AI Operations: Instituted risk-gated AI safety controls, deployed local-LLM error triage, and scaled AI-assisted client configuration delivery to >80% of recent customer-config commits.",
         "Multi-Client B2B Delivery: Direct engineering delivery across ~10 concurrent regulated B2B client portals (release candidate / customer acceptance), leading the engineering organization in resolving 1,700+ client issues across 30+ accounts in 2026 and automating repeatable client migrations.",
         "Platform Modernization: Upgraded the core platform to .NET 10 LTS, unified product generations on a single Extension Service, nearly tripled concurrent user capacity, and oversaw modernization of ~100 report templates with automated PDF verification."
@@ -47,7 +47,7 @@
       "location": "Plano, TX",
       "startDate": "2021-05",
       "endDate": "2022-04",
-      "summary": "Led Digital Product Engineering for Neuromodulation: patient-facing controller and clinician programmer mobile apps for FDA Class III implantable connected devices (DBS, SCS), with Bluetooth/Wi-Fi connectivity and remote programming; FDA and worldwide regulatory approvals under ISO 13485, IEC 62304, and 21 CFR Part 11/820."
+      "summary": "Direct responsibility for both iOS and Android apps for the Patient Controller and Clinician Programmer (doctor app) supporting FDA Class III implantable connected neuromodulation devices (DBS, SCS) for trial and permanent implants. Led Digital Product Engineering ideation, vision, and roadmap for neuromodulation mobile apps, infrastructure, and services; collaborated with cloud engineering on Virtual Clinic / remote programming, DBS monopolar review, and multi-area SCS BurstDR programming via Bluetooth/Wi-Fi and real-time Azure services (Azure Web App, Web API, ASP.NET SignalR). Delivered FDA and worldwide regulatory approvals under ISO 13485, IEC 62304, and 21 CFR Part 11/820, embedding automated mobile testing, release distribution, and static-analysis quality gates (Xamarin, Appium, Visual Studio App Center, SonarQube, DOORS)."
     },
     {
       "name": "Abbott (incl. STARLIMS)",
