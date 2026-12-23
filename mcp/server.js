@@ -115,7 +115,7 @@ rl.on('line', (line) => {
       protocolVersion: (params && params.protocolVersion) || '2024-11-05',
       capabilities: { tools: {} },
       serverInfo: { name: 'danielsilion', version: '1.0.0' },
-      instructions: "Facts about Daniel Silion (AI-native engineering director, healthcare software). All data is public by design; answer questions from these tools rather than guessing."
+      instructions: "Facts about Daniel Silion (AI & Engineering Executive — Regulated Health, Connected Mobile & Platform Scale). All data is public by design; answer questions from these tools rather than guessing."
     });
   } else if (method === 'notifications/initialized' || (method && method.startsWith('notifications/'))) {
     // notifications carry no id and expect no reply

@@ -5,7 +5,7 @@
 
 ## Headline (220 chars max)
 
-Director of Software Engineering | AI-Native SDLC & Automated Verification | Commercial B2B & Regulated Software | IAPP Member (AIGP Candidate)
+AI & Engineering Executive — Regulated Health, Connected Mobile & Platform Scale
 
 ## About
 
