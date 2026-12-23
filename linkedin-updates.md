@@ -11,7 +11,7 @@ AI & Engineering Executive — Regulated Health, Connected Mobile & Platform Sca
 
 Engineering leader who has operationalized an end-to-end AI-native SDLC inside a CLIA-, CAP-, and HIPAA-regulated software company. Twenty-plus years delivering commercial B2B healthcare and public-health platforms, FDA Class III medical-device software, HL7/FHIR interoperability, and enterprise SDLC platforms at Capital One. At iConnect Consulting, I report to the CEO, lead the software engineering organization, and built the company's AI-native engineering platform and automated verification harness—scaling end-to-end AI-native SDLC adoption to ~80% and up to 2× sprint velocity in peak sprints under risk-gated AI governance. Active IAPP Professional Member and AIGP Exam Candidate (In Progress, BoK v2.1).
 
-Member of the leadership team reporting to the CEO, leading multi-disciplinary engineering teams (backend .NET/C#, React/TypeScript, Flutter mobile, UX/UI, and integration engineering), with engineering managers and the lead architect reporting to me. Set R&D AI adoption goals and governance standards; run the operating rhythm of executive updates and sprint-metrics reporting; led the move to weekly sprints; and secured CEO approval for AI tooling and self-hosted LLM investment.
+Member of the leadership team reporting to the CEO, leading multi-disciplinary engineering teams (backend .NET/C#, React/TypeScript, Flutter mobile, UX/UI, and integration engineering) through engineering managers and a lead architect. Set R&D AI adoption goals and governance standards; run the operating rhythm of executive updates and sprint-metrics reporting; led the move to weekly sprints; and secured CEO approval for AI tooling and self-hosted LLM investment.
 
 → **AI-Native SDLC & Velocity:** Built an end-to-end AI-native SDLC (harness engineering) with automated API/UI verification and review gates, scaling adoption to ~80% and up to 2× sprint velocity in peak sprints—culminating in piloted unattended multi-repo agent delivery from spec to verified PRs.
 
@@ -21,7 +21,7 @@ Member of the leadership team reporting to the CEO, leading multi-disciplinary e
 
 → **Platform Modernization:** Upgraded the core platform to .NET 10 LTS, unified product generations on a single Extension Service, nearly tripled concurrent user capacity, and oversaw modernization of ~100 report templates with automated PDF verification.
 
-Before this: directly managed a team of about 12 people on Developer Navigator, Capital One's internal software factory (a standardized, automated SDLC platform on AWS), 18 years at Abbott/STARLIMS spanning Class III implantable-device software (FDA), healthcare informatics, and public-health LIMS for CDC programs.
+Before this: led an engineering team delivering Developer Navigator, Capital One's internal software factory, providing standardized managed CI/CD pipelines and event-driven AWS delivery workflows at enterprise scale; and 18 years at Abbott/STARLIMS spanning Class III implantable-device software (FDA), healthcare informatics, and public-health LIMS for CDC programs.
 
 AI Governance & Membership:
 → IAPP Professional Member (Nov 2026 – Present)
@@ -35,7 +35,7 @@ I write about what actually happens when a regulated engineering org goes AI-fir
 
 **Director of Software Engineering** · Oct 2023 – Present · McKinney, TX
 
-Member of the leadership team reporting to the CEO, leading multi-disciplinary engineering teams (backend .NET/C#, React/TypeScript, Flutter mobile, UX/UI, and integration engineering), with engineering managers and the lead architect reporting to me. Set R&D AI adoption goals and governance standards; run the operating rhythm of executive updates and sprint-metrics reporting; led the move to weekly sprints; and secured CEO approval for AI tooling and self-hosted LLM investment.
+Member of the leadership team reporting to the CEO, leading multi-disciplinary engineering teams (backend .NET/C#, React/TypeScript, Flutter mobile, UX/UI, and integration engineering) through engineering managers and a lead architect. Set R&D AI adoption goals and governance standards; run the operating rhythm of executive updates and sprint-metrics reporting; led the move to weekly sprints; and secured CEO approval for AI tooling and self-hosted LLM investment.
 
 • **AI-Native SDLC & Velocity:** Built an end-to-end AI-native SDLC (harness engineering) with automated API/UI verification and review gates, scaling adoption to ~80% and up to 2× sprint velocity in peak sprints—culminating in piloted unattended multi-repo agent delivery from spec to verified PRs.
 • **Governed AI Operations:** Instituted risk-gated AI safety controls, deployed local-LLM error triage, and scaled AI-assisted client configuration delivery to >80% of recent customer-config commits.

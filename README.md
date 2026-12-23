@@ -21,7 +21,7 @@ PMP, CSM, CUA, AWS-certified architect.
 
 ### iConnect Consulting — Director of Software Engineering | 10/2023 – Present (McKinney, TX)
 
-Member of the leadership team reporting to the CEO, leading multi-disciplinary engineering teams (backend .NET/C#, React/TypeScript, Flutter mobile, UX/UI, and integration engineering), with engineering managers and the lead architect reporting to me. Set R&D AI adoption goals and governance standards; run the operating rhythm of executive updates and sprint-metrics reporting; led the move to weekly sprints; and secured CEO approval for AI tooling and self-hosted LLM investment.
+Member of the leadership team reporting to the CEO, leading multi-disciplinary engineering teams (backend .NET/C#, React/TypeScript, Flutter mobile, UX/UI, and integration engineering) through engineering managers and a lead architect. Set R&D AI adoption goals and governance standards; run the operating rhythm of executive updates and sprint-metrics reporting; led the move to weekly sprints; and secured CEO approval for AI tooling and self-hosted LLM investment.
 
 - **AI-Native SDLC & Velocity:** Built an end-to-end AI-native SDLC (harness engineering) with automated API/UI verification and review gates, scaling adoption to ~80% and up to 2× sprint velocity in peak sprints—culminating in piloted unattended multi-repo agent delivery from spec to verified PRs.
 - **Governed AI Operations:** Instituted risk-gated AI safety controls, deployed local-LLM error triage, and scaled AI-assisted client configuration delivery to >80% of recent customer-config commits.
@@ -32,7 +32,7 @@ Healthcare LIMS platform for public-health and clinical laboratories; interopera
 
 ### Capital One — Senior Software Engineering Manager | 05/2022 – 10/2023 (Plano, TX)
 
-Directly managed a team of about 12 people on Developer Navigator, Capital One's internal software factory: a standardized, automated SDLC platform for internal developers.
+Led an engineering team delivering Developer Navigator, Capital One's internal software factory, providing standardized managed CI/CD pipelines and event-driven AWS delivery workflows at enterprise scale.
 
 - Delivered managed CI/CD pipelines to AWS (ECS/Fargate, Lambda, EventBridge) with full orchestration: GitHub Enterprise, Jenkins, Terraform, Artifactory, distributed tracing (New Relic), logging (Splunk), alerting (PagerDuty).
 - AWS at enterprise scale: EC2, S3, RDS, VPC, Route53, ELB, IAM, CloudFront, CloudFormation, CloudWatch, SQS/SNS.
