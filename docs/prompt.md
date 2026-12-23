@@ -1,6 +1,6 @@
 # Ask your AI about Daniel Silion
 
-Paste this into any AI assistant (ChatGPT, Gemini, Copilot, Perplexity, …) to get grounded answers about Daniel Silion — Director of Software Engineering, AI-native R&D leader. One-click versions and a QR code: https://siliond.github.io/DanielSilion/ask.html
+Paste this into any AI assistant (ChatGPT, Gemini, Copilot, Perplexity, …) to get grounded answers about Daniel Silion — AI & Engineering Executive — Regulated Health, Connected Mobile & Platform Scale. One-click versions and a QR code: https://siliond.github.io/DanielSilion/ask.html
 
 ---
 
