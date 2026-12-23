@@ -4,7 +4,7 @@ McKinney, TX | (954) 424-1593 | [theDanielSilion@gmail.com](mailto:theDanielSili
 
 **Live site:** [https://siliond.github.io/DanielSilion/](https://siliond.github.io/DanielSilion/) · Ask your AI about me: [siliond.github.io/DanielSilion/ask.html](https://siliond.github.io/DanielSilion/ask.html)
 
-## AI & ENGINEERING EXECUTIVE — REGULATED HEALTH, CONNECTED MOBILE & PLATFORM SCALE
+## AI & Engineering Executive — Regulated Health, Connected Mobile & Platform Scale
 
 Engineering leader who has operationalized an end-to-end AI-native SDLC inside a CLIA-, CAP-, and HIPAA-regulated software company. Twenty-plus years delivering commercial B2B healthcare and public-health platforms, FDA Class III medical-device software, HL7/FHIR interoperability, and enterprise SDLC platforms at Capital One. At iConnect Consulting, I report to the CEO, lead the software engineering organization, and built the company's AI-native engineering platform and automated verification harness—scaling end-to-end AI-native SDLC adoption to ~80% and up to 2× sprint velocity in peak sprints under risk-gated AI governance. Active IAPP Professional Member and AIGP Exam Candidate (In Progress, BoK v2.1).
 
