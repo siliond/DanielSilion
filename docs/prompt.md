@@ -99,6 +99,7 @@ Location: McKinney / Plano, TX (Dallas–Fort Worth). Contact: theDanielSilion@g
 - [JSON Resume](https://siliond.github.io/DanielSilion/resume.json): structured resume data
 - [Ask an AI about Daniel](https://siliond.github.io/DanielSilion/ask.html): opens ChatGPT, Perplexity, Grok, or Gemini with a prompt based on this file
 - [prompt.md](https://siliond.github.io/DanielSilion/prompt.md): copy-ready prompts for any AI assistant
+- [Sitemap](https://siliond.github.io/DanielSilion/sitemap.xml): lists the public pages and profile resources on Daniel Silion's site
 - [Hosted remote MCP endpoint](https://danielsilion-mcp-123047329609.us-central1.run.app/mcp): Streamable HTTP — connect any remote MCP client directly, nothing to install
 - [MCP server setup](https://github.com/siliond/DanielSilion/blob/main/mcp/README.md): hosted and local (stdio) setup for querying Daniel's experience from any MCP-capable agent
 - [LinkedIn](https://www.linkedin.com/in/danielsilion/): profile and posts
